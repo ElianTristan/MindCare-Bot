@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "104692698867",
+    "project_id": "mind-care-bot-5b819",
+    "storage_bucket": "mind-care-bot-5b819.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:104692698867:android:679eedb31579e1df96b186",
+        "android_client_info": {
+          "package_name": "com.example.mindcare_bot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA74SRDoeMKlBdeLAYZyj_LB6MESSNUGDY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:104692698867:android:c0235eb65ea0a1cd96b186",
+        "android_client_info": {
+          "package_name": "com.example.mindcarebot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA74SRDoeMKlBdeLAYZyj_LB6MESSNUGDY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
