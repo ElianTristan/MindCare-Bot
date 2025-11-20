@@ -77,7 +77,7 @@ class Gad7HistoryScreen extends StatelessWidget {
                           children: [
                             Row(
                               children: [
-                                Icon(Icons.show_chart,
+                                const Icon(Icons.show_chart,
                                     size: 18, color: AppColors.textSecondary),
                                 const SizedBox(width: 8),
                                 Text('Tendencia (últimos ${scores.length})',
@@ -125,7 +125,7 @@ class Gad7HistoryScreen extends StatelessWidget {
                                 horizontal: 12, vertical: 12),
                             child: Row(
                               children: [
-                                Icon(Icons.assessment,
+                                const Icon(Icons.assessment,
                                     color: AppColors.textSecondary),
                                 const SizedBox(width: 12),
                                 Expanded(
@@ -182,7 +182,7 @@ class _SparklinePainter extends CustomPainter {
       ..color = AppColors.primary.withOpacity(0.12)
       ..style = PaintingStyle.fill;
 
-    final maxScore = 21.0;
+    const maxScore = 21.0;
     final n = scores.length;
     final dx = n == 1 ? 0.0 : size.width / (n - 1);
     final path = Path();

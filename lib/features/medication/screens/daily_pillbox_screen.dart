@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../medication_model.dart' as med;
 import '../../../core/services/firestore_service.dart';
 import '../services/medication_notification_service.dart';
+import '../services/medication_export_service.dart';
 import 'add_medication_screen.dart';
 import 'medication_list_screen.dart';
 
@@ -16,6 +17,7 @@ class DailyPillboxScreen extends StatefulWidget {
 class _DailyPillboxScreenState extends State<DailyPillboxScreen> {
   final FirestoreService _firestoreService = FirestoreService();
   final MedicationNotificationService _notificationService = MedicationNotificationService.instance;
+  final MedicationExportService _exportService = MedicationExportService();
   DateTime _selectedDate = DateTime.now();
   bool _isLoading = false;
 
@@ -34,6 +36,29 @@ class _DailyPillboxScreenState extends State<DailyPillboxScreen> {
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         foregroundColor: Theme.of(context).textTheme.bodyLarge?.color,
         actions: [
+          IconButton(
+            onPressed: () async {
+              final user = FirebaseAuth.instance.currentUser;
+              if (user == null) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Generando PDF…')),
+              );
+              try {
+                await _exportService.exportUserMedications(user.uid);
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('PDF listo. Revisa tus descargas.')),
+                );
+              } catch (e) {
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('No se pudo exportar: $e')),
+                );
+              }
+            },
+            icon: const Icon(Icons.picture_as_pdf),
+            tooltip: 'Exportar a PDF',
+          ),
           IconButton(
             onPressed: () {
               Navigator.of(context).push(
@@ -650,7 +675,7 @@ class _DailyPillboxScreenState extends State<DailyPillboxScreen> {
         content: Text(
           '¿Quieres desmarcar "${item.medication.name}" como tomado?',
         ),
-        actions: [
+  actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Cancelar'),

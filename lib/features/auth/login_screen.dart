@@ -41,21 +41,24 @@ class _LoginScreenState extends State<LoginScreen> {
           final doc = await fire.getUserDocument(uid);
           final onboarding = doc.data()?['onboardingCompleted'] ?? false;
           if (onboarding == true) {
-            if (mounted)
+            if (mounted) {
               Navigator.pushNamedAndRemoveUntil(context, '/app', (r) => false);
+            }
           } else {
-            if (mounted)
+            if (mounted) {
               Navigator.pushNamedAndRemoveUntil(
                   context, '/onboarding/welcome', (r) => false);
+            }
           }
         } catch (e) {
           // Firestore read error (permissions) — fallback to onboarding with notice
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
               content: Text(
                   'Advertencia: no se pudo leer datos de usuario en Firestore. Procediendo al onboarding')));
-          if (mounted)
+          if (mounted) {
             Navigator.pushNamedAndRemoveUntil(
                 context, '/onboarding/welcome', (r) => false);
+          }
         }
       }
     } catch (e) {
@@ -100,21 +103,24 @@ class _LoginScreenState extends State<LoginScreen> {
             final doc = await fire.getUserDocument(uid);
             final onboarding = doc.data()?['onboardingCompleted'] ?? false;
             if (onboarding == true) {
-              if (mounted)
+              if (mounted) {
                 Navigator.pushNamedAndRemoveUntil(
                     context, '/app', (r) => false);
+              }
             } else {
-              if (mounted)
+              if (mounted) {
                 Navigator.pushNamedAndRemoveUntil(
                     context, '/onboarding/welcome', (r) => false);
+              }
             }
           } catch (e) {
             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                 content: Text(
                     'Advertencia: no se pudo leer datos de usuario en Firestore. Procediendo al onboarding')));
-            if (mounted)
+            if (mounted) {
               Navigator.pushNamedAndRemoveUntil(
                   context, '/onboarding/welcome', (r) => false);
+            }
           }
         }
       }
@@ -166,7 +172,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: AppTextStyles.bodySecondary,
                       textAlign: TextAlign.center,
                     ),
-
                     const SizedBox(height: 48),
                   ],
                 ),

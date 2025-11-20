@@ -10,7 +10,8 @@ import '../../../core/avatar/avatar_scope.dart';
 // Clase para manejar entradas de medicamentos
 class MedicationEntry {
   String name;
-  String frequency; // 'Diario', 'Cada 8 horas', 'Cada 12 horas', 'Cada hora', 'Personalizado'
+  String
+      frequency; // 'Diario', 'Cada 8 horas', 'Cada 12 horas', 'Cada hora', 'Personalizado'
   List<TimeOfDay> times;
   String notes;
 
@@ -34,18 +35,19 @@ class _RoutineScreenState extends State<RoutineScreen> {
   String _time = onboardingService.checkInTime; // Mañana | Tarde | Noche
   String _cadence =
       onboardingService.cadence; // Diario | 3 veces por semana | Semanal
-  
+
   // Estados para medicamentos
   bool _takesMedication = false;
-  List<MedicationEntry> _medications = [];
+  final List<MedicationEntry> _medications = [];
 
   Color _tintForRoutine(String label) {
     final k = label.toLowerCase();
     if (k.contains('mañana') || k.contains('manana')) return Colors.amber;
     if (k.contains('tarde')) return Colors.orangeAccent;
     if (k.contains('noche')) return Colors.indigo;
-    if (k.contains('diario'))
+    if (k.contains('diario')) {
       return AppColors.success; // hábito diario positivo
+    }
     if (k.contains('3 veces')) return Colors.blueGrey; // intermedio
     if (k.contains('semanal')) return AppColors.secondary; // suave
     return AppColors.primary;
@@ -158,11 +160,13 @@ class _RoutineScreenState extends State<RoutineScreen> {
                     }
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+                      border:
+                          Border.all(color: AppColors.primary.withOpacity(0.3)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -182,7 +186,7 @@ class _RoutineScreenState extends State<RoutineScreen> {
                               medication.times.removeAt(i);
                             });
                           },
-                          child: Icon(
+                          child: const Icon(
                             Icons.close,
                             size: 14,
                             color: AppColors.textSecondary,
@@ -208,18 +212,22 @@ class _RoutineScreenState extends State<RoutineScreen> {
                   }
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: AppColors.primary.withOpacity(0.04),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.primary.withOpacity(0.12)),
+                    border:
+                        Border.all(color: AppColors.primary.withOpacity(0.12)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.add, size: 16, color: AppColors.primary),
+                      const Icon(Icons.add, size: 16, color: AppColors.primary),
                       const SizedBox(width: 6),
-                      Text('Agregar horario', style: AppTextStyles.caption.copyWith(color: AppColors.primary)),
+                      Text('Agregar horario',
+                          style: AppTextStyles.caption
+                              .copyWith(color: AppColors.primary)),
                     ],
                   ),
                 ),
@@ -288,11 +296,10 @@ class _RoutineScreenState extends State<RoutineScreen> {
               const SizedBox(height: 32),
 
               // Progress indicator
-              LinearProgressIndicator(
+              const LinearProgressIndicator(
                 value: 0.75,
                 backgroundColor: AppColors.borderLight,
-                valueColor:
-                    const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
               ),
 
               const SizedBox(height: 40),
@@ -356,7 +363,7 @@ class _RoutineScreenState extends State<RoutineScreen> {
                             color: AppColors.primary.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Icon(
+                          child: const Icon(
                             Icons.medication,
                             color: AppColors.primary,
                             size: 20,
@@ -367,7 +374,8 @@ class _RoutineScreenState extends State<RoutineScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Pastillero Digital', style: AppTextStyles.title),
+                              Text('Pastillero Digital',
+                                  style: AppTextStyles.title),
                               Text(
                                 '¿Tomas algún medicamento regularmente?',
                                 style: AppTextStyles.caption,
@@ -386,12 +394,11 @@ class _RoutineScreenState extends State<RoutineScreen> {
                         ),
                       ],
                     ),
-                    
                     if (_takesMedication) ...[
                       const SizedBox(height: 16),
                       const Divider(),
                       const SizedBox(height: 16),
-                      
+
                       if (_medications.isEmpty)
                         Container(
                           padding: const EdgeInsets.all(16),
@@ -405,7 +412,7 @@ class _RoutineScreenState extends State<RoutineScreen> {
                           ),
                           child: Column(
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.add_circle_outline,
                                 color: AppColors.primary,
                                 size: 32,
@@ -421,20 +428,20 @@ class _RoutineScreenState extends State<RoutineScreen> {
                             ],
                           ),
                         ),
-                      
+
                       // Lista de medicamentos
                       for (int i = 0; i < _medications.length; i++)
                         _buildMedicationCard(i),
-                      
+
                       const SizedBox(height: 12),
-                      
+
                       // Botón para agregar medicamento
                       OutlinedButton.icon(
                         onPressed: _addMedication,
                         icon: const Icon(Icons.add),
                         label: const Text('Agregar medicamento'),
                         style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: AppColors.primary),
+                          side: const BorderSide(color: AppColors.primary),
                           foregroundColor: AppColors.primary,
                         ),
                       ),

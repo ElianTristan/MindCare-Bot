@@ -21,6 +21,7 @@ import '../features/medication/screens/medication_list_screen.dart';
 import '../features/medication/screens/daily_pillbox_screen.dart';
 import '../features/medication/screens/medication_stats_screen.dart';
 import '../features/showcase/simple_showcase_screen.dart';
+import '../features/chat/gemini_test_screen.dart';
 import '../core/animations/figma_transitions.dart';
 
 class AppRouter {
@@ -94,6 +95,9 @@ class AppRouter {
         break;
       case '/showcase':
         page = const FigmaShowcaseScreen();
+        break;
+      case '/debug/gemini':
+        page = const GeminiTestScreen();
         break;
       default:
         page = const Scaffold(body: Center(child: Text('Ruta no encontrada')));

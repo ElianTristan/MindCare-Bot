@@ -32,12 +32,12 @@ class GoogleSignInButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           elevation: 0,
         ).copyWith(
-          overlayColor: MaterialStateProperty.resolveWith<Color?>(
-            (Set<MaterialState> states) {
-              if (states.contains(MaterialState.hovered)) {
+          overlayColor: WidgetStateProperty.resolveWith<Color?>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered)) {
                 return const Color(0xFFF8F9FA); // Google's hover color
               }
-              if (states.contains(MaterialState.pressed)) {
+              if (states.contains(WidgetState.pressed)) {
                 return const Color(0xFFF1F3F4); // Google's pressed color
               }
               return null;

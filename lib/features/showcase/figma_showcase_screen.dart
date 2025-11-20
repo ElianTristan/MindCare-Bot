@@ -146,10 +146,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                   },
                 ),
               ],
-            )
-                .animate()
-                .fadeIn(duration: 600.ms)
-                .slideY(
+            ).animate().fadeIn(duration: 600.ms).slideY(
                   begin: -0.2,
                   duration: 600.ms,
                   curve: Curves.easeInOutCubicEmphasized,
@@ -176,10 +173,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                   _buildTab('States', 2),
                 ],
               ),
-            )
-                .animate()
-                .fadeIn(delay: 200.ms, duration: 600.ms)
-                .slideY(
+            ).animate().fadeIn(delay: 200.ms, duration: 600.ms).slideY(
                   begin: 0.2,
                   delay: 200.ms,
                   duration: 600.ms,
@@ -259,7 +253,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
+                        gradient: const LinearGradient(
                           colors: [AppColors.primary, AppColors.secondary],
                         ),
                         borderRadius: BorderRadius.circular(12),
@@ -446,7 +440,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                         color: AppColors.primary.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.info,
                         color: AppColors.primary,
                       ),
@@ -483,9 +477,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               .animate()
               .fadeIn(duration: 400.ms)
               .slideX(begin: -0.2, duration: 400.ms),
-
           const SizedBox(height: 24),
-
           FigmaTextField(
             label: 'Email',
             hint: 'Ingresa tu email',
@@ -495,9 +487,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             keyboardType: TextInputType.emailAddress,
             helperText: 'Usaremos tu email para enviarte notificaciones',
           ),
-
           const SizedBox(height: 20),
-
           FigmaTextField(
             label: 'Contraseña',
             hint: 'Ingresa tu contraseña',
@@ -514,9 +504,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               );
             },
           ),
-
           const SizedBox(height: 32),
-
           FigmaText(
             'Controles Interactivos',
             style: AppTextStyles.title.copyWith(
@@ -526,9 +514,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               .animate()
               .fadeIn(delay: 200.ms, duration: 400.ms)
               .slideX(begin: -0.2, delay: 200.ms, duration: 400.ms),
-
           const SizedBox(height: 16),
-
           FigmaCard(
             child: Column(
               children: [
@@ -546,9 +532,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               ],
             ),
           ),
-
           const SizedBox(height: 24),
-
           SizedBox(
             width: double.infinity,
             child: FigmaButton(
@@ -558,9 +542,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               icon: _isLoading ? null : Icons.login,
             ),
           ),
-
           const SizedBox(height: 16),
-
           SizedBox(
             width: double.infinity,
             child: FigmaButton(

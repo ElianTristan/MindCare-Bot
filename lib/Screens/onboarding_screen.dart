@@ -52,47 +52,47 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
+            const Text(
               '¡Bienvenido/a a MindCare Bot!\nVamos a personalizar tu espacio seguro.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 30),
-            ElevatedButton(onPressed: nextStep, child: Text('Comenzar'))
+            const SizedBox(height: 30),
+            ElevatedButton(onPressed: nextStep, child: const Text('Comenzar'))
           ],
         );
       case 1:
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
+            const Text(
               '¿Cómo te gustaría que te llamemos?',
               style: TextStyle(fontSize: 20),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 30),
               child: TextField(
                 controller: _nameController,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   border: OutlineInputBorder(),
                   hintText: 'Escribe tu nombre',
                 ),
               ),
             ),
-            SizedBox(height: 20),
-            ElevatedButton(onPressed: nextStep, child: Text('Siguiente'))
+            const SizedBox(height: 20),
+            ElevatedButton(onPressed: nextStep, child: const Text('Siguiente'))
           ],
         );
       case 2:
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
+            const Text(
               '¿Qué te trae por aquí?',
               style: TextStyle(fontSize: 20),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Wrap(
               spacing: 10,
               children: ['Estrés', 'Diario', 'Relajación', 'Meditación']
@@ -111,21 +111,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ))
                   .toList(),
             ),
-            SizedBox(height: 20),
-            ElevatedButton(onPressed: nextStep, child: Text('Siguiente'))
+            const SizedBox(height: 20),
+            ElevatedButton(onPressed: nextStep, child: const Text('Siguiente'))
           ],
         );
       case 3:
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
+            const Text(
               '¿Creamos una rutina juntos?',
               style: TextStyle(fontSize: 20),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             SwitchListTile(
-              title: Text('Activar notificaciones'),
+              title: const Text('Activar notificaciones'),
               value: notificationsEnabled,
               onChanged: (val) {
                 setState(() {
@@ -133,7 +133,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 });
               },
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             ElevatedButton(
                 onPressed: notificationsEnabled
                     ? () async {
@@ -147,7 +147,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         nextStep();
                       }
                     : nextStep,
-                child: Text('Siguiente'))
+                child: const Text('Siguiente'))
           ],
         );
       case 4:
@@ -157,14 +157,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Text(
               '¡Todo listo, $name!\nEste es tu espacio confidencial.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 30),
-            ElevatedButton(onPressed: nextStep, child: Text('Empezar ahora'))
+            const SizedBox(height: 30),
+            ElevatedButton(
+                onPressed: nextStep, child: const Text('Empezar ahora'))
           ],
         );
       default:
-        return SizedBox.shrink();
+        return const SizedBox.shrink();
     }
   }
 

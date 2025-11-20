@@ -25,18 +25,17 @@ class ToolsScreen extends StatelessWidget {
             Text(
               'Gestión de Medicamentos',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
             const SizedBox(height: 8),
             Text(
               'Organiza y realiza seguimiento de tus medicamentos',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey.shade600,
-              ),
+                    color: Colors.grey.shade600,
+                  ),
             ),
             const SizedBox(height: 20),
-            
             Expanded(
               child: GridView.count(
                 crossAxisCount: 2,
@@ -109,7 +108,8 @@ class ToolsScreen extends StatelessWidget {
                     onTap: () {
                       Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (context) => const MoodMedicationCorrelationScreen(),
+                          builder: (context) =>
+                              const MoodMedicationCorrelationScreen(),
                         ),
                       );
                     },
@@ -117,7 +117,6 @@ class ToolsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            
             const SizedBox(height: 20),
             _buildInfoCard(context),
           ],
@@ -176,17 +175,17 @@ class ToolsScreen extends StatelessWidget {
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: color,
-                ),
+                      fontWeight: FontWeight.bold,
+                      color: color,
+                    ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 4),
               Text(
                 subtitle,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.grey.shade600,
-                ),
+                      color: Colors.grey.shade600,
+                    ),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -218,8 +217,8 @@ class ToolsScreen extends StatelessWidget {
                 Text(
                   'Sobre el Pastillero Digital',
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
               ],
             ),
@@ -231,9 +230,9 @@ class ToolsScreen extends StatelessWidget {
               '• Analiza correlación con tu estado de ánimo\n'
               '• Integra con tu seguimiento de bienestar',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey.shade700,
-                height: 1.5,
-              ),
+                    color: Colors.grey.shade700,
+                    height: 1.5,
+                  ),
             ),
           ],
         ),

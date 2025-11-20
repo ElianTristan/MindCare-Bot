@@ -49,9 +49,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         'createdAt': DateTime.now().toIso8601String(),
       });
       // Navegar a onboarding welcome
-      if (mounted)
+      if (mounted) {
         Navigator.pushNamedAndRemoveUntil(
             context, '/onboarding/welcome', (r) => false);
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context)

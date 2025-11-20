@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../medication_model.dart' as med;
 import '../../../core/services/firestore_service.dart';
+import '../../../core/widgets/animated_widgets.dart';
+import '../../../core/widgets/lottie_widgets.dart';
 import '../services/medication_notification_service.dart';
 import 'add_medication_screen.dart';
 
@@ -15,7 +18,8 @@ class MedicationListScreen extends StatefulWidget {
 
 class _MedicationListScreenState extends State<MedicationListScreen> {
   final FirestoreService _firestoreService = FirestoreService();
-  final MedicationNotificationService _notificationService = MedicationNotificationService.instance;
+  final MedicationNotificationService _notificationService =
+      MedicationNotificationService.instance;
   bool _showInactive = false;
 
   @override
@@ -43,9 +47,13 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 value: 'toggle_inactive',
                 child: Row(
                   children: [
-                    Icon(_showInactive ? Icons.visibility_off : Icons.visibility),
+                    Icon(_showInactive
+                        ? Icons.visibility_off
+                        : Icons.visibility),
                     const SizedBox(width: 8),
-                    Text(_showInactive ? 'Ocultar inactivos' : 'Mostrar inactivos'),
+                    Text(_showInactive
+                        ? 'Ocultar inactivos'
+                        : 'Mostrar inactivos'),
                   ],
                 ),
               ),
@@ -72,8 +80,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
             ),
           );
         },
-        child: const Icon(Icons.add),
         tooltip: 'Agregar medicamento',
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -90,7 +98,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
       stream: _firestoreService.medicationsStream(user.uid),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+          return const AnimatedSkeletonList(itemCount: 5);
         }
 
         if (snapshot.hasError) {
@@ -126,7 +134,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
 
         // Separar medicamentos activos e inactivos
         final activeMedications = medications.where((m) => m.isActive).toList();
-        final inactiveMedications = medications.where((m) => !m.isActive).toList();
+        final inactiveMedications =
+            medications.where((m) => !m.isActive).toList();
 
         return CustomScrollView(
           slivers: [
@@ -137,9 +146,9 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   child: Text(
                     'Medicamentos Activos',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.green.shade700,
-                    ),
+                          fontWeight: FontWeight.bold,
+                          color: Colors.green.shade700,
+                        ),
                   ),
                 ),
               ),
@@ -147,7 +156,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) => Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-                    child: _buildMedicationCard(activeMedications[index]),
+                    child: _buildMedicationCard(activeMedications[index], index),
                   ),
                   childCount: activeMedications.length,
                 ),
@@ -160,9 +169,9 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   child: Text(
                     'Medicamentos Inactivos',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey.shade600,
-                    ),
+                          fontWeight: FontWeight.bold,
+                          color: Colors.grey.shade600,
+                        ),
                   ),
                 ),
               ),
@@ -170,7 +179,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) => Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-                    child: _buildMedicationCard(inactiveMedications[index]),
+                    child: _buildMedicationCard(inactiveMedications[index], activeMedications.length + index),
                   ),
                   childCount: inactiveMedications.length,
                 ),
@@ -200,13 +209,13 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              isFiltered 
+              isFiltered
                   ? 'No hay medicamentos con el filtro actual'
                   : '¡Comienza tu tratamiento!',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.grey.shade600,
-              ),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey.shade600,
+                  ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
@@ -215,8 +224,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   ? 'Cambia los filtros para ver más medicamentos'
                   : 'Agrega tu primer medicamento para comenzar a organizar tu pastillero digital',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: Colors.grey.shade600,
-              ),
+                    color: Colors.grey.shade600,
+                  ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
@@ -232,7 +241,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 icon: const Icon(Icons.add),
                 label: const Text('Agregar mi primer medicamento'),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 ),
               ),
           ],
@@ -241,18 +251,14 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     );
   }
 
-  Widget _buildMedicationCard(med.Medication medication) {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: () => _editMedication(medication),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+  Widget _buildMedicationCard(med.Medication medication, int index) {
+    return AnimatedPremiumCard(
+      delay: index * 50,
+      padding: const EdgeInsets.all(16),
+      onTap: () => _editMedication(medication),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
               // Encabezado con nombre y estado
               Row(
                 children: [
@@ -262,39 +268,45 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                       children: [
                         Text(
                           medication.name,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: medication.isActive 
-                                ? Theme.of(context).textTheme.bodyLarge?.color
-                                : Colors.grey.shade600,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: medication.isActive
+                                        ? Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge
+                                            ?.color
+                                        : Colors.grey.shade600,
+                                  ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           medication.dosage,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: medication.isActive 
-                                ? Theme.of(context).primaryColor
-                                : Colors.grey.shade500,
-                            fontWeight: FontWeight.w500,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: medication.isActive
+                                        ? Theme.of(context).primaryColor
+                                        : Colors.grey.shade500,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                         ),
                       ],
                     ),
                   ),
-                  
+
                   // Estado y menú de acciones
                   Column(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: medication.isActive 
+                          color: medication.isActive
                               ? Colors.green.withOpacity(0.1)
                               : Colors.grey.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: medication.isActive 
+                            color: medication.isActive
                                 ? Colors.green.withOpacity(0.3)
                                 : Colors.grey.withOpacity(0.3),
                           ),
@@ -304,12 +316,15 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: medication.isActive ? Colors.green.shade700 : Colors.grey.shade600,
+                            color: medication.isActive
+                                ? Colors.green.shade700
+                                : Colors.grey.shade600,
                           ),
                         ),
                       ),
                       PopupMenuButton<String>(
-                        icon: Icon(Icons.more_vert, color: Colors.grey.shade600),
+                        icon:
+                            Icon(Icons.more_vert, color: Colors.grey.shade600),
                         onSelected: (String value) {
                           switch (value) {
                             case 'edit':
@@ -335,8 +350,11 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                           PopupMenuItem<String>(
                             value: 'toggle_status',
                             child: ListTile(
-                              leading: Icon(medication.isActive ? Icons.pause : Icons.play_arrow),
-                              title: Text(medication.isActive ? 'Pausar' : 'Activar'),
+                              leading: Icon(medication.isActive
+                                  ? Icons.pause
+                                  : Icons.play_arrow),
+                              title: Text(
+                                  medication.isActive ? 'Pausar' : 'Activar'),
                               contentPadding: EdgeInsets.zero,
                             ),
                           ),
@@ -344,7 +362,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                             value: 'delete',
                             child: ListTile(
                               leading: Icon(Icons.delete, color: Colors.red),
-                              title: Text('Eliminar', style: TextStyle(color: Colors.red)),
+                              title: Text('Eliminar',
+                                  style: TextStyle(color: Colors.red)),
                               contentPadding: EdgeInsets.zero,
                             ),
                           ),
@@ -364,9 +383,9 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   Text(
                     medication.frequency.label,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.grey.shade600,
-                      fontWeight: FontWeight.w500,
-                    ),
+                          color: Colors.grey.shade600,
+                          fontWeight: FontWeight.w500,
+                        ),
                   ),
                 ],
               ),
@@ -377,12 +396,15 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 Wrap(
                   spacing: 8,
                   runSpacing: 4,
-                  children: medication.times.map((time) => _buildTimeChip(time)).toList(),
+                  children: medication.times
+                      .map((time) => _buildTimeChip(time))
+                      .toList(),
                 ),
               ],
 
               // Instrucciones y notas
-              if (medication.instructions != null || medication.notes != null) ...[
+              if (medication.instructions != null ||
+                  medication.notes != null) ...[
                 const SizedBox(height: 12),
                 if (medication.instructions != null)
                   Padding(
@@ -390,14 +412,16 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.info_outline, size: 16, color: Colors.blue.shade600),
+                        Icon(Icons.info_outline,
+                            size: 16, color: Colors.blue.shade600),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             medication.instructions!,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Colors.blue.shade600,
-                            ),
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Colors.blue.shade600,
+                                    ),
                           ),
                         ),
                       ],
@@ -407,15 +431,17 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.note_alt, size: 16, color: Colors.grey.shade600),
+                      Icon(Icons.note_alt,
+                          size: 16, color: Colors.grey.shade600),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
                           medication.notes!,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Colors.grey.shade600,
-                            fontStyle: FontStyle.italic,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: Colors.grey.shade600,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                         ),
                       ),
                     ],
@@ -429,8 +455,6 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
               ],
             ],
           ),
-        ),
-      ),
     );
   }
 
@@ -472,7 +496,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
 
   Widget _buildNextDoseInfo(med.Medication medication) {
     final nextDose = medication.getNextDoseTime();
-    
+
     if (nextDose == null) {
       return Container(
         padding: const EdgeInsets.all(8),
@@ -482,13 +506,14 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
         ),
         child: Row(
           children: [
-            Icon(Icons.schedule_outlined, size: 16, color: Colors.grey.shade600),
+            Icon(Icons.schedule_outlined,
+                size: 16, color: Colors.grey.shade600),
             const SizedBox(width: 6),
             Text(
               'Sin próximas dosis programadas',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey.shade600,
-              ),
+                    color: Colors.grey.shade600,
+                  ),
             ),
           ],
         ),
@@ -496,20 +521,23 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     }
 
     final now = DateTime.now();
-    final isToday = nextDose.year == now.year && 
-                   nextDose.month == now.month && 
-                   nextDose.day == now.day;
-    final isTomorrow = nextDose.year == now.year && 
-                       nextDose.month == now.month && 
-                       nextDose.day == now.day + 1;
+    final isToday = nextDose.year == now.year &&
+        nextDose.month == now.month &&
+        nextDose.day == now.day;
+    final isTomorrow = nextDose.year == now.year &&
+        nextDose.month == now.month &&
+        nextDose.day == now.day + 1;
 
     String timeText;
     if (isToday) {
-      timeText = 'Hoy a las ${nextDose.hour.toString().padLeft(2, '0')}:${nextDose.minute.toString().padLeft(2, '0')}';
+      timeText =
+          'Hoy a las ${nextDose.hour.toString().padLeft(2, '0')}:${nextDose.minute.toString().padLeft(2, '0')}';
     } else if (isTomorrow) {
-      timeText = 'Mañana a las ${nextDose.hour.toString().padLeft(2, '0')}:${nextDose.minute.toString().padLeft(2, '0')}';
+      timeText =
+          'Mañana a las ${nextDose.hour.toString().padLeft(2, '0')}:${nextDose.minute.toString().padLeft(2, '0')}';
     } else {
-      timeText = '${nextDose.day}/${nextDose.month} a las ${nextDose.hour.toString().padLeft(2, '0')}:${nextDose.minute.toString().padLeft(2, '0')}';
+      timeText =
+          '${nextDose.day}/${nextDose.month} a las ${nextDose.hour.toString().padLeft(2, '0')}:${nextDose.minute.toString().padLeft(2, '0')}';
     }
 
     return Container(
@@ -520,14 +548,15 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
       ),
       child: Row(
         children: [
-          Icon(Icons.access_time, size: 16, color: Theme.of(context).primaryColor),
+          Icon(Icons.access_time,
+              size: 16, color: Theme.of(context).primaryColor),
           const SizedBox(width: 6),
           Text(
             'Próxima dosis: $timeText',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).primaryColor,
-              fontWeight: FontWeight.w500,
-            ),
+                  color: Theme.of(context).primaryColor,
+                  fontWeight: FontWeight.w500,
+                ),
           ),
         ],
       ),
@@ -561,7 +590,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
         createdAt: medication.createdAt,
       );
 
-      await _firestoreService.updateMedication(user.uid, medication.id!, updatedMedication);
+      await _firestoreService.updateMedication(
+          user.uid, medication.id!, updatedMedication);
 
       // Actualizar notificaciones
       if (!medication.isActive) {
@@ -569,14 +599,15 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
         await _notificationService.scheduleAllMedicationNotifications();
       } else {
         // Si se está pausando, cancelar notificaciones de este medicamento
-        await _notificationService.cancelMedicationNotifications(medication.id!);
+        await _notificationService
+            .cancelMedicationNotifications(medication.id!);
       }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              medication.isActive 
+              medication.isActive
                   ? 'Medicamento pausado exitosamente'
                   : 'Medicamento activado exitosamente',
             ),
@@ -636,12 +667,13 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
 
   Future<void> _testNotifications() async {
     try {
-      final success = await _notificationService.showTestMedicationNotification();
-      
+      final success =
+          await _notificationService.showTestMedicationNotification();
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(success 
+            content: Text(success
                 ? '✅ Notificación de prueba enviada'
                 : '❌ Error al enviar notificación'),
             backgroundColor: success ? Colors.green : Colors.red,

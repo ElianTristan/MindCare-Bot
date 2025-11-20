@@ -136,10 +136,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                 _buildTab('Dialogs', 2),
               ],
             ),
-          )
-              .animate()
-              .fadeIn(delay: 200.ms, duration: 600.ms)
-              .slideY(
+          ).animate().fadeIn(delay: 200.ms, duration: 600.ms).slideY(
                 begin: 0.2,
                 delay: 200.ms,
                 duration: 600.ms,
@@ -203,9 +200,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               .animate()
               .fadeIn(duration: 400.ms)
               .slideX(begin: -0.2, duration: 400.ms),
-
           const SizedBox(height: 24),
-
           _buildNotificationCard(
             'Éxito',
             'Muestra una notificación de éxito',
@@ -213,9 +208,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.check_circle,
             () => _showNotification(FigmaNotificationType.success),
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Error',
             'Muestra una notificación de error',
@@ -223,9 +216,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.error,
             () => _showNotification(FigmaNotificationType.error),
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Advertencia',
             'Muestra una notificación de advertencia',
@@ -233,9 +224,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.warning,
             () => _showNotification(FigmaNotificationType.warning),
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Información',
             'Muestra una notificación informativa',
@@ -263,9 +252,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               .animate()
               .fadeIn(duration: 400.ms)
               .slideX(begin: -0.2, duration: 400.ms),
-
           const SizedBox(height: 24),
-
           _buildNotificationCard(
             'Toast de Éxito',
             'Muestra un toast de éxito en la parte inferior',
@@ -273,9 +260,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.check_circle,
             () => _showToast(FigmaNotificationType.success),
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Toast de Error',
             'Muestra un toast de error en la parte inferior',
@@ -283,9 +268,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.error,
             () => _showToast(FigmaNotificationType.error),
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Toast de Advertencia',
             'Muestra un toast de advertencia en la parte inferior',
@@ -293,9 +276,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.warning,
             () => _showToast(FigmaNotificationType.warning),
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Toast de Info',
             'Muestra un toast informativo en la parte inferior',
@@ -323,9 +304,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               .animate()
               .fadeIn(duration: 400.ms)
               .slideX(begin: -0.2, duration: 400.ms),
-
           const SizedBox(height: 24),
-
           _buildNotificationCard(
             'Diálogo de Confirmación',
             'Muestra un diálogo con animaciones suaves',
@@ -333,9 +312,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             Icons.chat_bubble_outline,
             _showDialog,
           ),
-
           const SizedBox(height: 16),
-
           _buildNotificationCard(
             'Diálogo Personalizado',
             'Ejemplo de diálogo con contenido personalizado',
@@ -345,7 +322,8 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               FigmaDialog.show(
                 context: context,
                 title: 'Configuración',
-                content: 'Aquí puedes ajustar las preferencias de la aplicación.',
+                content:
+                    'Aquí puedes ajustar las preferencias de la aplicación.',
                 primaryButtonText: 'Guardar',
                 secondaryButtonText: 'Cancelar',
                 onPrimaryPressed: () {
@@ -355,9 +333,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
               );
             },
           ),
-
           const SizedBox(height: 24),
-
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -375,7 +351,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
             ),
             child: Column(
               children: [
-                Icon(
+                const Icon(
                   Icons.auto_awesome,
                   size: 48,
                   color: AppColors.primary,
@@ -398,10 +374,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                 ),
               ],
             ),
-          )
-              .animate()
-              .fadeIn(delay: 500.ms, duration: 600.ms)
-              .slideY(
+          ).animate().fadeIn(delay: 500.ms, duration: 600.ms).slideY(
                 begin: 0.3,
                 delay: 500.ms,
                 duration: 600.ms,
@@ -474,7 +447,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
                     ],
                   ),
                 ),
-                Icon(
+                const Icon(
                   Icons.arrow_forward_ios,
                   color: AppColors.textSecondary,
                   size: 16,
@@ -484,10 +457,7 @@ class _FigmaShowcaseScreenState extends State<FigmaShowcaseScreen>
           ),
         ),
       ),
-    )
-        .animate()
-        .fadeIn(duration: 600.ms)
-        .slideX(
+    ).animate().fadeIn(duration: 600.ms).slideX(
           begin: 0.2,
           duration: 600.ms,
           curve: Curves.easeInOutCubicEmphasized,

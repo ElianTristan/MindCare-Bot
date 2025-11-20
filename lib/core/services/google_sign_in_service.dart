@@ -100,7 +100,9 @@ class GoogleSignInService {
       final msg = e.toString();
       if (msg.contains('ClientId') ||
           msg.contains('clientId') ||
-          msg.contains('client_id')) return true;
+          msg.contains('client_id')) {
+        return true;
+      }
     }
     return false;
   }

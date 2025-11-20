@@ -61,11 +61,10 @@ class _NameScreenState extends State<NameScreen> {
               const SizedBox(height: 32),
 
               // Progress indicator
-              LinearProgressIndicator(
+              const LinearProgressIndicator(
                 value: 0.25,
                 backgroundColor: AppColors.borderLight,
-                valueColor:
-                    const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
               ),
 
               const SizedBox(height: 40),

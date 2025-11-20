@@ -14,7 +14,8 @@ class FigmaProfileScreen extends StatefulWidget {
   State<FigmaProfileScreen> createState() => _FigmaProfileScreenState();
 }
 
-class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProviderStateMixin {
+class _FigmaProfileScreenState extends State<FigmaProfileScreen>
+    with TickerProviderStateMixin {
   late AnimationController _profileController;
 
   @override
@@ -71,9 +72,7 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                             shape: BoxShape.circle,
                             color: AppColors.primary.withOpacity(0.1),
                           ),
-                        )
-                            .animate(delay: 300.ms)
-                            .scale(
+                        ).animate(delay: 300.ms).scale(
                               begin: const Offset(0.5, 0.5),
                               duration: 800.ms,
                               curve: Curves.easeInOutCubicEmphasized,
@@ -83,7 +82,7 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                           height: 120,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            gradient: LinearGradient(
+                            gradient: const LinearGradient(
                               colors: [AppColors.primary, AppColors.secondary],
                             ),
                             boxShadow: [
@@ -99,10 +98,7 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                             color: Colors.white,
                             size: 48,
                           ),
-                        )
-                            .animate(delay: 500.ms)
-                            .fadeIn(duration: 800.ms)
-                            .scale(
+                        ).animate(delay: 500.ms).fadeIn(duration: 800.ms).scale(
                               begin: const Offset(0.3, 0.3),
                               duration: 800.ms,
                               curve: Curves.easeInOutCubicEmphasized,
@@ -125,7 +121,7 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                                 ),
                               ],
                             ),
-                            child: Icon(
+                            child: const Icon(
                               Icons.edit,
                               color: AppColors.primary,
                               size: 18,
@@ -228,7 +224,8 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                     Colors.orange,
                     1,
                     1300.ms,
-                    onTap: () => Navigator.pushNamed(context, '/settings/notifications'),
+                    onTap: () =>
+                        Navigator.pushNamed(context, '/settings/notifications'),
                   ),
                   _buildProfileOption(
                     'Privacidad y seguridad',
@@ -295,13 +292,13 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                             ),
                             const SizedBox(width: 16),
                             Expanded(
-                            child: Text(
-                              'Cerrar sesión',
-                              style: AppTextStyles.title.copyWith(
-                                color: Colors.red,
-                                fontWeight: FontWeight.w600,
+                              child: Text(
+                                'Cerrar sesión',
+                                style: AppTextStyles.title.copyWith(
+                                  color: Colors.red,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
                             ),
                             Icon(
                               Icons.arrow_forward_ios,
@@ -454,7 +451,7 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
                           ],
                         ),
                       ),
-                      Icon(
+                      const Icon(
                         Icons.arrow_forward_ios,
                         size: 16,
                         color: AppColors.textHint,
@@ -502,10 +499,7 @@ class _FigmaProfileScreenState extends State<FigmaProfileScreen> with TickerProv
             child: const Text('Cerrar sesión'),
           ),
         ],
-      )
-          .animate()
-          .fadeIn(duration: 300.ms)
-          .scale(
+      ).animate().fadeIn(duration: 300.ms).scale(
             begin: const Offset(0.8, 0.8),
             duration: 300.ms,
             curve: Curves.easeInOutCubicEmphasized,

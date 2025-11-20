@@ -1,0 +1,102 @@
+# ============================================
+# EJEMPLO DE CONFIGURACIÓN DE FUENTES
+# ============================================
+# Copia este contenido en tu pubspec.yaml
+# en la sección flutter: > fonts:
+# ============================================
+
+fonts:
+  # Fuente 1: Comfortaa (Redondeada, amigable)
+  # Descarga: https://fonts.google.com/specimen/Comfortaa
+  - family: Comfortaa
+    fonts:
+      - asset: assets/fonts/Comfortaa-Regular.ttf
+        weight: 400
+      - asset: assets/fonts/Comfortaa-Bold.ttf
+        weight: 700
+      - asset: assets/fonts/Comfortaa-Light.ttf
+        weight: 300
+
+  # Fuente 2: Lato (Humanista, legible)
+  # Descarga: https://fonts.google.com/specimen/Lato
+  - family: Lato
+    fonts:
+      - asset: assets/fonts/Lato-Regular.ttf
+        weight: 400
+      - asset: assets/fonts/Lato-Bold.ttf
+        weight: 700
+      - asset: assets/fonts/Lato-Italic.ttf
+        weight: 400
+        style: italic
+      - asset: assets/fonts/Lato-Light.ttf
+        weight: 300
+
+  # Fuente 3: Quicksand (Moderna, geométrica)
+  # Descarga: https://fonts.google.com/specimen/Quicksand
+  - family: Quicksand
+    fonts:
+      - asset: assets/fonts/Quicksand-Regular.ttf
+        weight: 400
+      - asset: assets/fonts/Quicksand-Bold.ttf
+        weight: 700
+      - asset: assets/fonts/Quicksand-Light.ttf
+        weight: 300
+      - asset: assets/fonts/Quicksand-Medium.ttf
+        weight: 500
+
+  # Fuente 4: JetBrains Mono (Monospace para horarios)
+  # Descarga: https://fonts.google.com/specimen/JetBrains+Mono
+  - family: JetBrainsMono
+    fonts:
+      - asset: assets/fonts/JetBrainsMono-Regular.ttf
+        weight: 400
+      - asset: assets/fonts/JetBrainsMono-Bold.ttf
+        weight: 700
+
+  # Fuente 5: Tu fuente personalizada
+  # Reemplaza con el nombre de tu fuente
+  - family: MiFuentePersonalizada
+    fonts:
+      - asset: assets/fonts/MiFuentePersonalizada-Regular.ttf
+        weight: 400
+      - asset: assets/fonts/MiFuentePersonalizada-Bold.ttf
+        weight: 700
+      - asset: assets/fonts/MiFuentePersonalizada-SemiBold.ttf
+        weight: 600
+      - asset: assets/fonts/MiFuentePersonalizada-Light.ttf
+        weight: 300
+
+# ============================================
+# NOTAS IMPORTANTES:
+# ============================================
+# 
+# 1. Los nombres de archivo deben coincidir EXACTAMENTE
+#    (distinguen mayúsculas y minúsculas)
+# 
+# 2. La ruta debe ser: assets/fonts/NombreArchivo.ttf
+# 
+# 3. Pesos comunes:
+#    100 - Thin
+#    300 - Light
+#    400 - Regular (normal)
+#    500 - Medium
+#    600 - SemiBold
+#    700 - Bold
+#    900 - Black
+#
+# 4. Después de editar este archivo:
+#    flutter pub get
+#    flutter clean
+#    flutter run
+#
+# 5. Para usar en código:
+#    Text(
+#      'Hola',
+#      style: TextStyle(
+#        fontFamily: 'Comfortaa',  // ← nombre del 'family' de arriba
+#        fontSize: 24,
+#        fontWeight: FontWeight.bold,
+#      ),
+#    )
+#
+# ============================================

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../features/chat/figma_chat_screen.dart';
-import '../features/home/figma_home_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/profile/figma_profile_screen.dart';
 import '../features/tools/tools_screen.dart';
 import '../core/theme/app_colors.dart';
@@ -16,10 +16,10 @@ class _BottomNavBarState extends State<BottomNavBar> {
   int _index = 0;
 
   static final List<Widget> _pages = [
-    FigmaHomeScreen(),
-    FigmaChatScreen(),
-    ToolsScreen(),
-    FigmaProfileScreen(),
+    const HomeScreen(),
+    const FigmaChatScreen(),
+    const ToolsScreen(),
+    const FigmaProfileScreen(),
   ];
 
   @override

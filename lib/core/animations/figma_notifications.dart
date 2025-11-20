@@ -13,7 +13,8 @@ enum FigmaNotificationType {
 
 // Servicio de notificaciones
 class FigmaNotificationService {
-  static final FigmaNotificationService _instance = FigmaNotificationService._internal();
+  static final FigmaNotificationService _instance =
+      FigmaNotificationService._internal();
   factory FigmaNotificationService() => _instance;
   FigmaNotificationService._internal();
 
@@ -233,9 +234,7 @@ class _FigmaNotificationState extends State<FigmaNotification>
                 curve: Curves.elasticOut,
               )
               .fadeIn(delay: 200.ms, duration: 400.ms),
-
           const SizedBox(width: 12),
-
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,16 +246,12 @@ class _FigmaNotificationState extends State<FigmaNotification>
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
-                )
-                    .animate()
-                    .fadeIn(delay: 300.ms, duration: 400.ms)
-                    .slideX(
+                ).animate().fadeIn(delay: 300.ms, duration: 400.ms).slideX(
                       begin: 0.2,
                       delay: 300.ms,
                       duration: 400.ms,
                       curve: Curves.easeInOutCubicEmphasized,
                     ),
-
                 if (widget.subtitle != null) ...[
                   const SizedBox(height: 4),
                   Text(
@@ -264,10 +259,7 @@ class _FigmaNotificationState extends State<FigmaNotification>
                     style: AppTextStyles.body.copyWith(
                       color: Colors.white.withOpacity(0.9),
                     ),
-                  )
-                      .animate()
-                      .fadeIn(delay: 400.ms, duration: 400.ms)
-                      .slideX(
+                  ).animate().fadeIn(delay: 400.ms, duration: 400.ms).slideX(
                         begin: 0.2,
                         delay: 400.ms,
                         duration: 400.ms,
@@ -277,13 +269,12 @@ class _FigmaNotificationState extends State<FigmaNotification>
               ],
             ),
           ),
-
           if (widget.isDismissible)
             GestureDetector(
               onTap: _dismiss,
               child: Container(
                 padding: const EdgeInsets.all(8),
-                child: Icon(
+                child: const Icon(
                   Icons.close,
                   color: Colors.white,
                   size: 20,
@@ -554,34 +545,25 @@ class _FigmaDialogState extends State<FigmaDialog>
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
                   ),
-                )
-                    .animate()
-                    .fadeIn(delay: 200.ms, duration: 400.ms)
-                    .slideY(
+                ).animate().fadeIn(delay: 200.ms, duration: 400.ms).slideY(
                       begin: 0.2,
                       delay: 200.ms,
                       duration: 400.ms,
                       curve: Curves.easeInOutCubicEmphasized,
                     ),
-
                 const SizedBox(height: 16),
-
                 if (widget.content != null)
                   Text(
                     widget.content!,
                     style: AppTextStyles.body.copyWith(
                       color: AppColors.textSecondary,
                     ),
-                  )
-                      .animate()
-                      .fadeIn(delay: 400.ms, duration: 400.ms)
-                      .slideY(
+                  ).animate().fadeIn(delay: 400.ms, duration: 400.ms).slideY(
                         begin: 0.2,
                         delay: 400.ms,
                         duration: 400.ms,
                         curve: Curves.easeInOutCubicEmphasized,
                       ),
-
                 if (widget.customContent != null)
                   widget.customContent!
                       .animate()
@@ -592,9 +574,7 @@ class _FigmaDialogState extends State<FigmaDialog>
                         duration: 400.ms,
                         curve: Curves.easeInOutCubicEmphasized,
                       ),
-
                 const SizedBox(height: 24),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -626,7 +606,6 @@ class _FigmaDialogState extends State<FigmaDialog>
                           ),
                       const SizedBox(width: 12),
                     ],
-
                     if (widget.primaryButtonText != null)
                       ElevatedButton(
                         onPressed: widget.onPrimaryPressed ??

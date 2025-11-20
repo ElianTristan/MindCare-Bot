@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../mood_model.dart';
 import '../../../core/services/firestore_service.dart';
+import '../../../core/widgets/animated_widgets.dart';
+import '../../../core/widgets/lottie_widgets.dart';
 import 'mood_entry_screen.dart';
 
 class MoodHistoryScreen extends StatefulWidget {
@@ -137,7 +140,11 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
         ],
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+              child: LottieLoadingWidget(
+                message: 'Cargando historial...',
+              ),
+            )
           : RefreshIndicator(
               onRefresh: _loadMoodData,
               child: SingleChildScrollView(
@@ -159,13 +166,9 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Container(
-                      width: double.infinity,
+                    AnimatedPremiumCard(
+                      delay: 300,
                       padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[50],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
                       child: _buildSparkline(),
                     ),
                     const SizedBox(height: 24),
@@ -181,33 +184,10 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
                     const SizedBox(height: 16),
 
                     if (_moodEntries.isEmpty)
-                      Container(
-                        padding: const EdgeInsets.all(32),
-                        alignment: Alignment.center,
-                        child: Column(
-                          children: [
-                            Icon(
-                              Icons.mood,
-                              size: 64,
-                              color: Colors.grey[400],
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'No hay registros aún',
-                              style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.grey[600],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Toca el + para registrar tu estado de ánimo',
-                              style: TextStyle(
-                                color: Colors.grey[500],
-                              ),
-                            ),
-                          ],
-                        ),
+                      const LottieEmptyStateWidget(
+                        animationPath: 'assets/lottie/empty.json',
+                        title: 'No hay registros aún',
+                        subtitle: 'Toca el + para registrar tu estado de ánimo',
                       )
                     else
                       ListView.builder(
@@ -216,7 +196,7 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
                         itemCount: _moodEntries.length,
                         itemBuilder: (context, index) {
                           final entry = _moodEntries[index];
-                          return _buildMoodEntryCard(entry);
+                          return _buildMoodEntryCard(entry, index);
                         },
                       ),
                   ],
@@ -265,13 +245,10 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
 
   Widget _buildStatCard(
       String title, String value, IconData icon, Color color) {
-    return Container(
+    return AnimatedPremiumCard(
+      delay: 0,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
-      ),
+      color: color.withOpacity(0.1),
       child: Column(
         children: [
           Icon(icon, color: color, size: 24),
@@ -298,21 +275,12 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
     );
   }
 
-  Widget _buildMoodEntryCard(MoodEntry entry) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+  Widget _buildMoodEntryCard(MoodEntry entry, int index) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: AnimatedPremiumCard(
+      delay: 400 + (index * 50),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
       child: Row(
         children: [
           // Emoji y fecha
@@ -365,21 +333,9 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: entry.moodColor.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        '${entry.moodLevel}/10',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: entry.moodColor,
-                        ),
-                      ),
+                    AnimatedBadge(
+                      text: '${entry.moodLevel}/10',
+                      color: entry.moodColor,
                     ),
                   ],
                 ),
@@ -413,6 +369,7 @@ class _MoodHistoryScreenState extends State<MoodHistoryScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 }

@@ -1,0 +1,106 @@
+// ==========================================
+// 🧠 MINDCARE BOT — UI & UX COMPLETE OVERHAUL
+// PRIORITIZED UPDATE REQUEST FOR GITHUB COPILOT
+// ==========================================
+
+/*
+🔝 OVERVIEW:
+Mindcare Bot is a mental health app. This update focuses on improving
+usability, interface aesthetics, and emotional engagement through
+widgets, animations, and personalization features.
+
+Main priorities are ordered from highest to lowest importance.
+*/
+
+// ==========================================
+// 🥇 1. HOME SCREEN REVAMP
+// ==========================================
+- Add interactive widgets:
+  • Medication pillbox (show daily pills, allow marking as “taken”).
+  • PHQ-9 score widget with motivational message.
+  • Mood tracker widget (display latest mood + iOS emoji).
+  • Statistics widget: treatment adherence, progress, and mood correlation.
+- Add quick-access links: tapping each widget redirects to its feature screen.
+- Replace loading spinner with a more dynamic mental-health-themed animation
+  (e.g., floating cloud, breathing pulse, or calm gradient wave).
+- Add a "Daily Reminder Widget" showing:
+  • Take your medication
+  • Do your exercises
+  • Update your mood
+  • Check your medication list
+- Change medication time display to a horizontal carousel (modern look).
+- Use color palette consistent with the app (mint green + white + soft pastels).
+
+// ==========================================
+// 🥈 2. PROFILE SCREEN ENHANCEMENT
+// ==========================================
+- Enable editing of:
+  • Profile picture
+  • Name
+  • Date of birth, age, and gender (optional)
+- Fix navigation to currently inaccessible screens:
+  • Personal information
+  • Notifications
+  • Privacy & security
+  • Export data
+- Implement a fully functional Light/Dark mode toggle across the entire app.
+- Improve “Save” button visibility:
+  • Change button text to a bright green when saved successfully.
+  • Change to red if data is unsaved or validation fails.
+  • Apply globally (PHQ-9, profile, onboarding, etc.).
+- Change app typography to a more minimal, clean font
+  (e.g., Inter, SF Pro Display, or Nunito Sans).
+
+// ==========================================
+// 🥉 3. CHATBOT FIX & INTEGRATION
+// ==========================================
+- Resolve static/preset response issue.
+- Ensure chatbot context understanding (mental health topics, PHQ-9, emotions).
+- Improve chat UI:
+  • Use iOS emojis
+  • Smooth bubble transitions
+  • Rounded edges + minimal color scheme
+- Integrate with Firebase or external API for persistent data storage.
+
+
+// ==========================================
+// 💊 4. MEDICATIONS / PILLBOX SYSTEM
+// ==========================================
+- Allow exporting prescriptions/pillbox as downloadable PDF.
+- Add “taken pill” log system (with timestamp).
+- Enable push notifications or visual reminders for scheduled meds.
+
+// ==========================================
+// 🌿 5. INSIGHTS OF THE DAY
+// ==========================================
+- Create database with at least 100 motivational/mental health phrases.
+- Show a random phrase:
+  • Every 12 hours, or
+  • Each time the user opens the app.
+
+// ==========================================
+// 💬 6. EMOJIS, TYPOGRAPHY & VISUAL STYLE
+// ==========================================
+- Replace all Android-style emojis with iOS emojis across the app.
+- Change typography to a minimalist and elegant font (Inter, SF Pro Display, Nunito Sans).
+- Ensure consistent text sizes and color hierarchy for a calm visual feel.
+- Use soft animations (Lottie/implicit Flutter animations) between screens.
+
+
+// ==========================================
+// ⚙️ EXTRA — GENERAL POLISH
+// ==========================================
+- Verify that all widgets redirect properly when tapped.
+- Optimize transitions (Hero animations, AnimatedSwitcher, or Lottie animations).
+- Maintain overall performance and responsiveness on mid-range devices.
+- Keep UI clean, breathable, and emotionally pleasant.
+
+// ==========================================
+// ✅ PRIORITY IMPLEMENTATION ORDER:
+// ==========================================
+// 1. Home screen widgets and animations
+// 2. Profile editing and light/dark mode
+// 3. Chatbot functional integration
+// 4. Pillbox PDF export and progress logging
+// 5. Insights system (motivational phrases)
+// 6. Emoji + typography visual polish

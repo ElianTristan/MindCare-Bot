@@ -155,11 +155,10 @@ class _GoalsScreenState extends State<GoalsScreen> {
               const SizedBox(height: 32),
 
               // Progress indicator
-              LinearProgressIndicator(
+              const LinearProgressIndicator(
                 value: 0.5,
                 backgroundColor: AppColors.borderLight,
-                valueColor:
-                    const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
               ),
 
               const SizedBox(height: 40),

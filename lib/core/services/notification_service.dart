@@ -207,7 +207,7 @@ class NotificationService {
     final overlay = await _assessmentOverlayIfOverdue();
     String overlayBody(String body) {
       if (overlay == null) return body;
-      return overlay + ' ' + body;
+      return '$overlay $body';
     }
 
     var next =
@@ -488,15 +488,15 @@ class NotificationService {
     if (norm.contains('manana')) {
       // Energizante y breve
       if (title == 'Tu check-in de MindCare') title = 'Arranque suave';
-      body = 'Buen inicio. ' + body;
+      body = 'Buen inicio. $body';
     } else if (norm.contains('tarde')) {
       // Pausa a mitad del día
       if (title == 'Tu check-in de MindCare') title = 'Pausa de la tarde';
-      body = 'Tómate una pausa breve. ' + body;
+      body = 'Tómate una pausa breve. $body';
     } else if (norm.contains('noche')) {
       // Cierre calmado
       if (title == 'Tu check-in de MindCare') title = 'Cierre del día';
-      body = 'Desconecta poco a poco. ' + body;
+      body = 'Desconecta poco a poco. $body';
     }
 
     // Ajuste por día de la semana usando el próximo agendamiento real
@@ -504,35 +504,38 @@ class NotificationService {
     final next = nextDateTime(enabled: true, checkInTime: time, cadence: c);
     switch (next.weekday) {
       case DateTime.monday:
-        if (title == 'Tu check-in de MindCare' || title == 'Arranque suave')
+        if (title == 'Tu check-in de MindCare' || title == 'Arranque suave') {
           title = 'Reinicio amable';
-        body = 'Nueva semana, nuevo ritmo. ' + body;
+        }
+        body = 'Nueva semana, nuevo ritmo. $body';
         break;
       case DateTime.tuesday:
         if (title == 'Tu check-in de MindCare') title = 'Sigue el ritmo';
-        body = 'Continúa con pasos pequeños. ' + body;
+        body = 'Continúa con pasos pequeños. $body';
         break;
       case DateTime.wednesday:
         if (title == 'Tu check-in de MindCare') title = 'Mitad de semana';
-        body = 'Toma aire, vas bien. ' + body;
+        body = 'Toma aire, vas bien. $body';
         break;
       case DateTime.thursday:
         if (title == 'Tu check-in de MindCare') title = 'Empuje final';
-        body = 'Último esfuerzo suave. ' + body;
+        body = 'Último esfuerzo suave. $body';
         break;
       case DateTime.friday:
-        if (title == 'Tu check-in de MindCare' || title == 'Cierre del día')
+        if (title == 'Tu check-in de MindCare' || title == 'Cierre del día') {
           title = 'Cierre ligero';
-        body = 'Celebra lo avanzado. ' + body;
+        }
+        body = 'Celebra lo avanzado. $body';
         break;
       case DateTime.saturday:
-        if (title == 'Tu check-in de MindCare')
+        if (title == 'Tu check-in de MindCare') {
           title = 'Fin de semana consciente';
-        body = 'Regálate un momento presente. ' + body;
+        }
+        body = 'Regálate un momento presente. $body';
         break;
       case DateTime.sunday:
         if (title == 'Tu check-in de MindCare') title = 'Balance de la semana';
-        body = 'Reconoce 1 cosa que valoras. ' + body;
+        body = 'Reconoce 1 cosa que valoras. $body';
         break;
     }
     return (title, body);
@@ -546,7 +549,7 @@ class NotificationService {
     if (!isToday) return title;
     // Avoid duplicating the tag if already present
     if (title.startsWith('[Hoy]')) return title;
-    return '[Hoy] ' + title;
+    return '[Hoy] $title';
   }
 
   // Public preview for UI (includes [Hoy] if the next reminder is today)

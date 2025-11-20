@@ -62,6 +62,26 @@ class FirestoreService {
     return iso != null ? DateTime.tryParse(iso) : null;
   }
 
+  // Último resultado PHQ-9: total, severity y fecha
+  Future<Map<String, dynamic>?> lastPhq9Summary(String uid) async {
+    final snap = await _db
+        .collection('users')
+        .doc(uid)
+        .collection('phq9')
+        .orderBy('createdAt', descending: true)
+        .limit(1)
+        .get();
+    if (snap.docs.isEmpty) return null;
+    final data = snap.docs.first.data();
+    final createdAtIso = data['createdAt'] as String?;
+    final createdAt = createdAtIso != null ? DateTime.tryParse(createdAtIso) : null;
+    return {
+      'total': data['total'] ?? 0,
+      'severity': data['severity'] ?? '',
+      'createdAt': createdAt,
+    };
+  }
+
   // GAD-7: guardar resultado
   Future<void> addGad7Result(String uid, Map<String, dynamic> data) async {
     await _db.collection('users').doc(uid).collection('gad7').add(data);
@@ -204,14 +224,34 @@ class FirestoreService {
     Query<Map<String, dynamic>> query = _db
         .collection('users')
         .doc(uid)
-        .collection('medications')
-        .orderBy('createdAt', descending: false);
+        .collection('medications');
 
+    // Si se requiere solo activos, filtrar (sin orderBy para evitar índice compuesto)
     if (activeOnly == true) {
       query = query.where('isActive', isEqualTo: true);
+    } else {
+      // Solo ordenar cuando NO se filtra
+      query = query.orderBy('createdAt', descending: false);
     }
 
     final snap = await query.get();
+    var medications = snap.docs.map((doc) => Medication.fromFirestore(doc)).toList();
+    
+    // Si filtramos, ordenar en memoria para evitar índice compuesto
+    if (activeOnly == true) {
+      medications.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    }
+    
+    return medications;
+  }
+
+  // Medicamentos: obtener TODOS sin filtros ni orden para evitar requisitos de índices
+  Future<List<Medication>> getAllMedicationsUnordered(String uid) async {
+    final snap = await _db
+        .collection('users')
+        .doc(uid)
+        .collection('medications')
+        .get();
     return snap.docs.map((doc) => Medication.fromFirestore(doc)).toList();
   }
 
@@ -248,7 +288,10 @@ class FirestoreService {
 
   // Medicamentos: obtener medicamentos para hoy
   Future<List<Medication>> getTodayMedications(String uid) async {
-    final medications = await getMedications(uid, activeOnly: true);
+    // Evitar consultas con índices: traer todo y filtrar en memoria
+    final all = await getAllMedicationsUnordered(uid);
+    final medications = all.where((m) => m.isActive).toList()
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
     final today = DateTime.now();
 
     return medications.where((med) => med.shouldTakeToday(today)).toList();
@@ -339,19 +382,22 @@ class FirestoreService {
     final startTime = scheduledTime.subtract(const Duration(hours: 1));
     final endTime = scheduledTime.add(const Duration(hours: 1));
 
-    final snap = await _db
-        .collection('users')
-        .doc(uid)
-        .collection('medicationTakes')
-        .where('medicationId', isEqualTo: medicationId)
-        .where('scheduledTime',
-            isGreaterThanOrEqualTo: Timestamp.fromDate(startTime))
-        .where('scheduledTime',
-            isLessThanOrEqualTo: Timestamp.fromDate(endTime))
-        .limit(1)
-        .get();
+  // Evitar índice compuesto: filtrar por rango de tiempo y luego por medicationId en memoria
+  final snap = await _db
+    .collection('users')
+    .doc(uid)
+    .collection('medicationTakes')
+    .where('scheduledTime',
+      isGreaterThanOrEqualTo: Timestamp.fromDate(startTime))
+    .where('scheduledTime',
+      isLessThanOrEqualTo: Timestamp.fromDate(endTime))
+    .limit(50)
+    .get();
 
-    if (snap.docs.isEmpty) return null;
-    return MedicationTake.fromFirestore(snap.docs.first);
+    for (final d in snap.docs) {
+      final t = MedicationTake.fromFirestore(d);
+      if (t.medicationId == medicationId) return t;
+    }
+    return null;
   }
 }

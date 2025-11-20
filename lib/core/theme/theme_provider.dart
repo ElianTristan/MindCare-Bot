@@ -17,16 +17,14 @@ class ThemeProvider {
       TargetPlatform.linux: ZoomPageTransitionsBuilder(),
       TargetPlatform.fuchsia: ZoomPageTransitionsBuilder(),
     }),
-    colorScheme: ColorScheme.light(
+    colorScheme: const ColorScheme.light(
       primary: AppColors.primary,
       secondary: AppColors.secondary,
       surface: AppColors.surface,
-      background: AppColors.background,
       error: AppColors.error,
       onPrimary: Colors.white,
       onSecondary: Colors.white,
       onSurface: AppColors.textPrimary,
-      onBackground: AppColors.textPrimary,
       onError: Colors.white,
     ),
 
@@ -198,12 +196,10 @@ class ThemeProvider {
       primary: AppColors.primary,
       secondary: AppColors.secondary,
       surface: Color(0xFF1E1E1E),
-      background: Color(0xFF121212),
       error: AppColors.error,
       onPrimary: Colors.white,
       onSecondary: Colors.white,
       onSurface: Colors.white,
-      onBackground: Colors.white,
       onError: Colors.white,
     ),
     appBarTheme: AppBarTheme(

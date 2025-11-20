@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lottie/lottie.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/services/firestore_service.dart';
@@ -18,18 +19,58 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
-  double _opacity = 0.0;
+  late final AnimationController _controller;
+  late final Animation<double> _fade;
+  late final Animation<double> _scale;
+  late final Animation<Offset> _slide;
+  late final Animation<double> _glow;
+  late final Animation<double> _loaderOpacity;
 
   @override
   void initState() {
     super.initState();
-    // pequeña animación de fade-in
-    Future.delayed(const Duration(milliseconds: 100), () {
-      setState(() => _opacity = 1.0);
-    });
-    // Después de la animación comprobamos el estado del usuario y navegamos
-    Future.delayed(const Duration(milliseconds: 900), () {
-      _decideNext();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    );
+
+    _fade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 0.7, curve: Curves.easeOut),
+    );
+
+    _scale = Tween<double>(begin: 0.9, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.6, curve: Curves.easeOutBack),
+      ),
+    );
+
+    _slide =
+        Tween<Offset>(begin: const Offset(0, 0.18), end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.15, 0.85, curve: Curves.easeOut),
+      ),
+    );
+
+    _glow = Tween<double>(begin: 0.0, end: 18.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.45, 1.0, curve: Curves.easeOut),
+      ),
+    );
+
+    _loaderOpacity = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.6, 1.0, curve: Curves.easeOut),
+    );
+
+    _controller.forward();
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        Future.delayed(const Duration(milliseconds: 500), _decideNext);
+      }
     });
   }
 
@@ -73,50 +114,79 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: AnimatedOpacity(
-        duration: const Duration(milliseconds: 800),
-        opacity: _opacity,
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Logo/Icon
-              Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.psychology_outlined,
-                  size: 50,
-                  color: AppColors.primary,
+      body: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          final glowValue = _glow.value;
+          return Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFF6F4FF), Color(0xFFFFFFFF)],
+              ),
+            ),
+            child: Center(
+              child: FadeTransition(
+                opacity: _fade,
+                child: SlideTransition(
+                  position: _slide,
+                  child: ScaleTransition(
+                    scale: _scale,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 40,
+                            vertical: 26,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.65),
+                            borderRadius: BorderRadius.circular(36),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withOpacity(0.28),
+                                blurRadius: 24 + glowValue,
+                                spreadRadius: 2 + glowValue / 10,
+                                offset: const Offset(0, 14),
+                              ),
+                            ],
+                          ),
+                          child: Text(
+                            'Mindcare',
+                            style: AppTextStyles.splashLogo,
+                          ),
+                        ),
+                        const SizedBox(height: 48),
+                        FadeTransition(
+                          opacity: _loaderOpacity,
+                          child: SizedBox(
+                            width: 120,
+                            height: 120,
+                            child: Lottie.asset(
+                              'assets/lottie/loading.json',
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(height: 24),
-              Text('MindCare Bot', style: AppTextStyles.display),
-              const SizedBox(height: 8),
-              Text(
-                'Tu compañero de bienestar mental',
-                style: AppTextStyles.caption,
-              ),
-              const SizedBox(height: 32),
-              // Loading indicator
-              const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
-                ),
-              ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

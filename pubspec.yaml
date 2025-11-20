@@ -11,8 +11,8 @@ dependencies:
   flutter:
     sdk: flutter
   firebase_core: ^3.15.2
-  firebase_auth: ^5.3.0
-  cloud_firestore: ^5.1.0
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.6.12
   google_sign_in: ^6.1.0
   google_fonts: ^4.0.3
   image_picker: ^1.1.2
@@ -45,14 +45,44 @@ flutter:
     - assets/icons/
     - assets/avatars/
 
-  # Ejemplo de fuentes personalizadas (descomenta cuando tengas los archivos)
+  # 🎨 FUENTES PERSONALIZADAS
+  # Descomenta y edita cuando descargues tus fuentes .ttf
+  # Ver: CUSTOM_FONTS_GUIDE.md y assets/fonts/pubspec_fonts_example.yaml
+  
   # fonts:
-  #   - family: MyCustomFont
+  #   # Ejemplo 1: Comfortaa (Descarga de Google Fonts)
+  #   - family: Comfortaa
   #     fonts:
-  #       - asset: assets/fonts/MyCustomFont-Regular.ttf
-  #       - asset: assets/fonts/MyCustomFont-Bold.ttf
+  #       - asset: assets/fonts/Comfortaa-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/Comfortaa-Bold.ttf
   #         weight: 700
-  #       - asset: assets/fonts/MyCustomFont-Light.ttf  
+  #       - asset: assets/fonts/Comfortaa-Light.ttf
   #         weight: 300
+  #
+  #   # Ejemplo 2: Lato (Descarga de Google Fonts)
+  #   - family: Lato
+  #     fonts:
+  #       - asset: assets/fonts/Lato-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/Lato-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/Lato-Italic.ttf
+  #         weight: 400
+  #         style: italic
+  #
+  #   # Ejemplo 3: Tu fuente personalizada
+  #   - family: MiFuentePersonalizada
+  #     fonts:
+  #       - asset: assets/fonts/MiFuentePersonalizada-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/MiFuentePersonalizada-Bold.ttf
+  #         weight: 700
+  #
+  # IMPORTANTE:
+  # 1. Descarga archivos .ttf y colócalos en assets/fonts/
+  # 2. Los nombres deben coincidir EXACTAMENTE (case-sensitive)
+  # 3. Después de editar, ejecuta: flutter pub get
+  # 4. Ver guía completa: CUSTOM_FONTS_GUIDE.md
 
 # To use Poppins/Inter via Google Fonts the package `google_fonts` was added.

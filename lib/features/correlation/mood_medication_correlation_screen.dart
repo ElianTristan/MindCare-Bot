@@ -6,10 +6,12 @@ class MoodMedicationCorrelationScreen extends StatefulWidget {
   const MoodMedicationCorrelationScreen({super.key});
 
   @override
-  State<MoodMedicationCorrelationScreen> createState() => _MoodMedicationCorrelationScreenState();
+  State<MoodMedicationCorrelationScreen> createState() =>
+      _MoodMedicationCorrelationScreenState();
 }
 
-class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelationScreen> {
+class _MoodMedicationCorrelationScreenState
+    extends State<MoodMedicationCorrelationScreen> {
   int _selectedPeriod = 30; // días
   bool _isLoading = true;
   MoodMedicationCorrelation? _correlation;
@@ -40,12 +42,14 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
         return;
       }
 
-      final correlation = await CorrelationAnalysisService.getCorrelationAnalysis(
+      final correlation =
+          await CorrelationAnalysisService.getCorrelationAnalysis(
         userId: user.uid,
         daysBack: _selectedPeriod,
       );
 
-      final recommendations = await CorrelationAnalysisService.getActionableRecommendations(
+      final recommendations =
+          await CorrelationAnalysisService.getActionableRecommendations(
         correlation: correlation,
       );
 
@@ -103,8 +107,8 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
           Text(
             'Período de análisis',
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+                  fontWeight: FontWeight.bold,
+                ),
           ),
           const SizedBox(height: 12),
           SingleChildScrollView(
@@ -125,7 +129,8 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
                         _loadCorrelation();
                       }
                     },
-                    selectedColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                    selectedColor:
+                        Theme.of(context).primaryColor.withOpacity(0.2),
                     checkmarkColor: Theme.of(context).primaryColor,
                   ),
                 );
@@ -178,17 +183,17 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
             Text(
               'Sin datos de correlación',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.grey.shade600,
-              ),
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey.shade600,
+                  ),
             ),
             const SizedBox(height: 12),
             Text(
               'Registra tu estado de ánimo y medicamentos diariamente para ver análisis de correlación.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: Colors.grey.shade600,
-              ),
+                    color: Colors.grey.shade600,
+                  ),
             ),
           ],
         ),
@@ -232,8 +237,8 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
                 Text(
                   'Análisis de Correlación',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
               ],
             ),
@@ -273,7 +278,7 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
             ),
 
             const SizedBox(height: 20),
-            
+
             // Estadísticas del período
             Row(
               children: [
@@ -301,7 +306,8 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
     );
   }
 
-  Widget _buildStatItem(String label, String value, Color color, IconData icon) {
+  Widget _buildStatItem(
+      String label, String value, Color color, IconData icon) {
     return Column(
       children: [
         Container(
@@ -325,8 +331,8 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
           label,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Colors.grey.shade600,
-          ),
+                color: Colors.grey.shade600,
+              ),
         ),
       ],
     );
@@ -348,8 +354,8 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
                 Text(
                   'Patrones Diarios',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
               ],
             ),
@@ -407,9 +413,9 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
   Widget _buildDayCorrelationCell(DayCorrelation day) {
     return Tooltip(
       message: '${day.date.day}/${day.date.month}\n'
-              'Adherencia: ${day.adherencePercentage.toInt()}%\n'
-              'Ánimo: ${day.moodLevel.toInt()}/10\n'
-              '${day.dayDescription}',
+          'Adherencia: ${day.adherencePercentage.toInt()}%\n'
+          'Ánimo: ${day.moodLevel.toInt()}/10\n'
+          '${day.dayDescription}',
       child: Container(
         decoration: BoxDecoration(
           color: day.dayColor.withOpacity(0.7),
@@ -475,7 +481,7 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
 
   Widget _buildDailyPatternsCard() {
     final significantDays = _correlation!.significantDays;
-    
+
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -491,78 +497,83 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
                 Text(
                   'Días Significativos',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-
             if (significantDays.isNotEmpty)
               ...significantDays.take(5).map((day) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: day.dayColor.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: day.dayColor.withOpacity(0.3),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: day.dayColor,
-                          shape: BoxShape.circle,
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: day.dayColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: day.dayColor.withOpacity(0.3),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${day.date.day}/${day.date.month}/${day.date.year}',
-                              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            Text(
-                              day.dayDescription,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: Colors.grey.shade600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      child: Row(
                         children: [
-                          Text(
-                            '${day.adherencePercentage.toInt()}%',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: day.dayColor,
+                              shape: BoxShape.circle,
                             ),
                           ),
-                          Text(
-                            '${day.moodLevel.toInt()}/10',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${day.date.day}/${day.date.month}/${day.date.year}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                ),
+                                Text(
+                                  day.dayDescription,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: Colors.grey.shade600,
+                                      ),
+                                ),
+                              ],
                             ),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                '${day.adherencePercentage.toInt()}%',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                '${day.moodLevel.toInt()}/10',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ),
-              ))
+                    ),
+                  ))
             else
               const Center(
                 child: Padding(
@@ -587,38 +598,37 @@ class _MoodMedicationCorrelationScreenState extends State<MoodMedicationCorrelat
           children: [
             Row(
               children: [
-                Icon(Icons.lightbulb, color: Colors.amber),
+                const Icon(Icons.lightbulb, color: Colors.amber),
                 const SizedBox(width: 8),
                 Text(
                   'Recomendaciones Personalizadas',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-
             ..._recommendations.map((recommendation) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.check_circle_outline,
-                    size: 16,
-                    color: Theme.of(context).primaryColor,
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.check_circle_outline,
+                        size: 16,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          recommendation,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      recommendation,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ),
-                ],
-              ),
-            )),
+                )),
           ],
         ),
       ),

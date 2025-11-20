@@ -14,7 +14,8 @@ class FigmaChatScreen extends StatefulWidget {
   State<FigmaChatScreen> createState() => _FigmaChatScreenState();
 }
 
-class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderStateMixin {
+class _FigmaChatScreenState extends State<FigmaChatScreen>
+    with TickerProviderStateMixin {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   List<ChatMessage> _messages = [];
@@ -40,7 +41,8 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
     // Mensajes iniciales
     _messages = [
       ChatMessage(
-        text: '¡Hola! Soy tu asistente de bienestar. ¿En qué puedo ayudarte hoy?',
+        text:
+            '¡Hola! Soy tu asistente de bienestar. ¿En qué puedo ayudarte hoy?',
         isUser: false,
         timestamp: DateTime.now().subtract(const Duration(minutes: 5)),
       ),
@@ -75,7 +77,8 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
       if (mounted) {
         setState(() {
           _messages.add(ChatMessage(
-            text: 'Entiendo cómo te sientes. Recuerda que es normal tener altibajos. ¿Hay algo específico que te gustaría trabajar hoy?',
+            text:
+                'Entiendo cómo te sientes. Recuerda que es normal tener altibajos. ¿Hay algo específico que te gustaría trabajar hoy?',
             isUser: false,
             timestamp: DateTime.now(),
           ));
@@ -134,7 +137,7 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
+                      gradient: const LinearGradient(
                         colors: [AppColors.primary, AppColors.secondary],
                       ),
                       shape: BoxShape.circle,
@@ -278,7 +281,7 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
+                        gradient: const LinearGradient(
                           colors: [AppColors.primary, AppColors.secondary],
                         ),
                         shape: BoxShape.circle,
@@ -299,10 +302,7 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
                   ),
                 ],
               ),
-            )
-                .animate(delay: 800.ms)
-                .fadeIn(duration: 600.ms)
-                .slideY(
+            ).animate(delay: 800.ms).fadeIn(duration: 600.ms).slideY(
                   begin: 0.5,
                   duration: 600.ms,
                   curve: Curves.easeInOutCubicEmphasized,
@@ -326,15 +326,15 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
           child: Container(
             margin: const EdgeInsets.only(bottom: 16),
             child: Row(
-              mainAxisAlignment: message.isUser 
-                  ? MainAxisAlignment.end 
+              mainAxisAlignment: message.isUser
+                  ? MainAxisAlignment.end
                   : MainAxisAlignment.start,
               children: [
                 if (!message.isUser) ...[
                   Container(
                     width: 32,
                     height: 32,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       gradient: LinearGradient(
                         colors: [AppColors.primary, AppColors.secondary],
                       ),
@@ -355,8 +355,8 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: message.isUser 
-                          ? AppColors.primary 
+                      color: message.isUser
+                          ? AppColors.primary
                           : Colors.grey.shade100,
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
@@ -370,8 +370,8 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
                     child: Text(
                       message.text,
                       style: AppTextStyles.chatMessage.copyWith(
-                        color: message.isUser 
-                            ? Colors.white 
+                        color: message.isUser
+                            ? Colors.white
                             : AppColors.textPrimary,
                       ),
                     ),
@@ -409,7 +409,7 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
           Container(
             width: 32,
             height: 32,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [AppColors.primary, AppColors.secondary],
               ),
@@ -435,17 +435,14 @@ class _FigmaChatScreenState extends State<FigmaChatScreen> with TickerProviderSt
                 ),
               ],
             ),
-            child: SpinKitThreeBounce(
+            child: const SpinKitThreeBounce(
               color: AppColors.primary,
               size: 20,
             ),
           ),
         ],
       ),
-    )
-        .animate()
-        .fadeIn(duration: 300.ms)
-        .slideX(
+    ).animate().fadeIn(duration: 300.ms).slideX(
           begin: -0.2,
           duration: 300.ms,
           curve: Curves.easeInOutCubicEmphasized,

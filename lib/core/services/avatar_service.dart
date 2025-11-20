@@ -85,7 +85,7 @@ class AvatarService {
   /// Falls back to a safe default that already exists in the repo.
   static String assetFor(String key) {
     final canonical = normalizeKey(key);
-    return 'assets/avatars/avatar_' + canonical + '.png';
+    return 'assets/avatars/avatar_$canonical.png';
   }
 
   /// Decide avatar from signals in the app. Mood has priority over section.

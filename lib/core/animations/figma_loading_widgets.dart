@@ -39,7 +39,7 @@ class FigmaLoadingScreen extends StatelessWidget {
                   width: 120,
                   height: 120,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
+                    gradient: const LinearGradient(
                       colors: [AppColors.primary, AppColors.secondary],
                     ),
                     shape: BoxShape.circle,
@@ -73,12 +73,10 @@ class FigmaLoadingScreen extends StatelessWidget {
               ],
 
               // Indicador de carga
-              SpinKitPulse(
+              const SpinKitPulse(
                 color: AppColors.primary,
                 size: 40,
-              )
-                  .animate()
-                  .fadeIn(delay: 600.ms, duration: 400.ms),
+              ).animate().fadeIn(delay: 600.ms, duration: 400.ms),
 
               const SizedBox(height: 24),
 
@@ -90,10 +88,7 @@ class FigmaLoadingScreen extends StatelessWidget {
                     color: AppColors.textSecondary,
                   ),
                   textAlign: TextAlign.center,
-                )
-                    .animate()
-                    .fadeIn(delay: 800.ms, duration: 600.ms)
-                    .slideY(
+                ).animate().fadeIn(delay: 800.ms, duration: 600.ms).slideY(
                       begin: 0.2,
                       duration: 600.ms,
                       curve: Curves.easeInOutCubicEmphasized,
@@ -128,10 +123,7 @@ class FigmaLoader extends StatelessWidget {
           color: color ?? AppColors.primary,
           size: size,
           lineWidth: 3,
-        )
-            .animate()
-            .fadeIn(duration: 400.ms)
-            .scale(
+        ).animate().fadeIn(duration: 400.ms).scale(
               begin: const Offset(0.8, 0.8),
               duration: 400.ms,
               curve: Curves.easeInOutCubicEmphasized,
@@ -143,9 +135,7 @@ class FigmaLoader extends StatelessWidget {
             style: AppTextStyles.caption.copyWith(
               color: AppColors.textSecondary,
             ),
-          )
-              .animate()
-              .fadeIn(delay: 200.ms, duration: 400.ms),
+          ).animate().fadeIn(delay: 200.ms, duration: 400.ms),
         ],
       ],
     );
@@ -212,10 +202,7 @@ class FigmaErrorWidget extends StatelessWidget {
               color: Colors.red,
             ),
             textAlign: TextAlign.center,
-          )
-              .animate()
-              .fadeIn(delay: 300.ms, duration: 600.ms)
-              .slideY(
+          ).animate().fadeIn(delay: 300.ms, duration: 600.ms).slideY(
                 begin: 0.2,
                 duration: 600.ms,
                 curve: Curves.easeInOutCubicEmphasized,
@@ -229,10 +216,7 @@ class FigmaErrorWidget extends StatelessWidget {
                 color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
-            )
-                .animate()
-                .fadeIn(delay: 500.ms, duration: 600.ms)
-                .slideY(
+            ).animate().fadeIn(delay: 500.ms, duration: 600.ms).slideY(
                   begin: 0.2,
                   duration: 600.ms,
                   curve: Curves.easeInOutCubicEmphasized,
@@ -255,10 +239,7 @@ class FigmaErrorWidget extends StatelessWidget {
                 ),
               ),
               child: Text(retryLabel!),
-            )
-                .animate()
-                .fadeIn(delay: 700.ms, duration: 600.ms)
-                .slideY(
+            ).animate().fadeIn(delay: 700.ms, duration: 600.ms).slideY(
                   begin: 0.3,
                   duration: 600.ms,
                   curve: Curves.easeInOutCubicEmphasized,
@@ -332,10 +313,7 @@ class FigmaEmptyState extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
             textAlign: TextAlign.center,
-          )
-              .animate()
-              .fadeIn(delay: 400.ms, duration: 600.ms)
-              .slideY(
+          ).animate().fadeIn(delay: 400.ms, duration: 600.ms).slideY(
                 begin: 0.2,
                 duration: 600.ms,
                 curve: Curves.easeInOutCubicEmphasized,
@@ -349,10 +327,7 @@ class FigmaEmptyState extends StatelessWidget {
                 color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
-            )
-                .animate()
-                .fadeIn(delay: 600.ms, duration: 600.ms)
-                .slideY(
+            ).animate().fadeIn(delay: 600.ms, duration: 600.ms).slideY(
                   begin: 0.2,
                   duration: 600.ms,
                   curve: Curves.easeInOutCubicEmphasized,
@@ -375,10 +350,7 @@ class FigmaEmptyState extends StatelessWidget {
                 ),
               ),
               child: Text(actionLabel!),
-            )
-                .animate()
-                .fadeIn(delay: 800.ms, duration: 600.ms)
-                .slideY(
+            ).animate().fadeIn(delay: 800.ms, duration: 600.ms).slideY(
                   begin: 0.3,
                   duration: 600.ms,
                   curve: Curves.easeInOutCubicEmphasized,

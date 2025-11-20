@@ -21,8 +21,9 @@ class _ChatScreenState extends State<ChatScreen> {
   final _fire = FirestoreService();
   final _ctrl = TextEditingController();
   final _scrollController = ScrollController();
-  final _coach = const CoachService();
+  const _coach = const CoachService();
   final _photoService = ProfilePhotoService();
+  final _gemini = GeminiCloudService();
   String? _coachBanner;
   bool _hideCoach = false;
   String? _userPhotoPath;
@@ -71,8 +72,8 @@ class _ChatScreenState extends State<ChatScreen> {
         radius: 14,
         backgroundColor: AppColors.primary.withOpacity(0.15),
         child: Text(initial,
-            style: AppTextStyles.caption
-                .copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+            style: AppTextStyles.caption.copyWith(
+                color: AppColors.primary, fontWeight: FontWeight.w600)),
       );
     }
     return CircleAvatar(
@@ -147,7 +148,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 if (text == null) return const SizedBox.shrink();
                 return Container(
                   width: double.infinity,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: AppColors.surface,
                     border: Border(
                       bottom:
@@ -158,7 +159,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.assistant,
+                      const Icon(Icons.assistant,
                           color: AppColors.secondary, size: 18),
                       const SizedBox(width: 8),
                       Expanded(child: Text(text, style: AppTextStyles.caption)),
@@ -245,10 +246,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                   ],
                                   Container(
                                     constraints: BoxConstraints(
-                                      maxWidth: MediaQuery.of(context)
-                                              .size
-                                              .width *
-                                          0.75,
+                                      maxWidth:
+                                          MediaQuery.of(context).size.width *
+                                              0.75,
                                     ),
                                     decoration: BoxDecoration(
                                       color: isMe
@@ -296,7 +296,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
           // Input area
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.surface,
               border: Border(
                 top: BorderSide(color: AppColors.borderLight, width: 1),
@@ -329,7 +329,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   Container(
                     width: 48,
                     height: 48,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),

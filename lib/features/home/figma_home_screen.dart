@@ -15,7 +15,8 @@ class FigmaHomeScreen extends StatefulWidget {
   State<FigmaHomeScreen> createState() => _FigmaHomeScreenState();
 }
 
-class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderStateMixin {
+class _FigmaHomeScreenState extends State<FigmaHomeScreen>
+    with TickerProviderStateMixin {
   late AnimationController _headerController;
   late AnimationController _cardController;
   late Animation<double> _headerAnimation;
@@ -132,8 +133,11 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                               height: 56,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  colors: [AppColors.primary, AppColors.secondary],
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    AppColors.primary,
+                                    AppColors.secondary
+                                  ],
                                 ),
                                 boxShadow: [
                                   BoxShadow(
@@ -185,7 +189,7 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                                 color: AppColors.primary.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.dashboard_outlined,
                                 color: AppColors.primary,
                                 size: 24,
@@ -213,7 +217,8 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                               icon: Icons.mood,
                               label: 'Estado de ánimo',
                               color: AppColors.secondary,
-                              onTap: () => Navigator.pushNamed(context, '/mood/entry'),
+                              onTap: () =>
+                                  Navigator.pushNamed(context, '/mood/entry'),
                               delay: 600.ms,
                             ),
                             _buildQuickActionButton(
@@ -221,7 +226,8 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                               icon: Icons.medication,
                               label: 'Medicamentos',
                               color: Colors.blue,
-                              onTap: () => Navigator.pushNamed(context, '/medication/daily'),
+                              onTap: () => Navigator.pushNamed(
+                                  context, '/medication/daily'),
                               delay: 700.ms,
                             ),
                             _buildQuickActionButton(
@@ -229,7 +235,8 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                               icon: Icons.psychology,
                               label: 'Evaluación',
                               color: Colors.purple,
-                              onTap: () => Navigator.pushNamed(context, '/assessments/phq9'),
+                              onTap: () => Navigator.pushNamed(
+                                  context, '/assessments/phq9'),
                               delay: 800.ms,
                             ),
                             _buildQuickActionButton(
@@ -237,7 +244,8 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                               icon: Icons.insights,
                               label: 'Estadísticas',
                               color: Colors.green,
-                              onTap: () => Navigator.pushNamed(context, '/medication/stats'),
+                              onTap: () => Navigator.pushNamed(
+                                  context, '/medication/stats'),
                               delay: 900.ms,
                             ),
                           ],
@@ -249,7 +257,8 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                           icon: Icons.auto_awesome,
                           label: 'Ver Showcase Figma',
                           color: Colors.deepPurple,
-                          onTap: () => Navigator.pushNamed(context, '/showcase'),
+                          onTap: () =>
+                              Navigator.pushNamed(context, '/showcase'),
                           delay: 1000.ms,
                         ),
                       ],
@@ -273,7 +282,7 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                                 color: AppColors.secondary.withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.auto_awesome,
                                 color: AppColors.secondary,
                                 size: 24,
@@ -291,7 +300,8 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                         ),
                         const SizedBox(height: 16),
                         FigmaText(
-                          text: 'Recuerda tomar un momento para respirar y reflexionar sobre tu día. Pequeños pasos hacen grandes diferencias.',
+                          text:
+                              'Recuerda tomar un momento para respirar y reflexionar sobre tu día. Pequeños pasos hacen grandes diferencias.',
                           style: AppTextStyles.body,
                           delay: 800.ms,
                         ),
@@ -333,11 +343,14 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                           ],
                         ),
                         const SizedBox(height: 16),
-                        _buildProgressIndicator('Adherencia medicamentos', 0.85, Colors.blue, 1000.ms),
+                        _buildProgressIndicator('Adherencia medicamentos', 0.85,
+                            Colors.blue, 1000.ms),
                         const SizedBox(height: 12),
-                        _buildProgressIndicator('Seguimiento de ánimo', 0.72, Colors.orange, 1100.ms),
+                        _buildProgressIndicator('Seguimiento de ánimo', 0.72,
+                            Colors.orange, 1100.ms),
                         const SizedBox(height: 12),
-                        _buildProgressIndicator('Evaluaciones', 0.60, Colors.purple, 1200.ms),
+                        _buildProgressIndicator(
+                            'Evaluaciones', 0.60, Colors.purple, 1200.ms),
                       ],
                     ),
                   ),
@@ -353,10 +366,7 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
         onQuickMood: () {
           Navigator.pushNamed(context, '/mood/entry');
         },
-      )
-          .animate(delay: 1500.ms)
-          .fadeIn(duration: 600.ms)
-          .scale(
+      ).animate(delay: 1500.ms).fadeIn(duration: 600.ms).scale(
             begin: const Offset(0.5, 0.5),
             duration: 600.ms,
             curve: Curves.easeInOutCubicEmphasized,
@@ -408,17 +418,15 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
           ),
         ),
       ),
-    )
-        .animate(delay: delay)
-        .fadeIn(duration: 600.ms)
-        .slideY(
+    ).animate(delay: delay).fadeIn(duration: 600.ms).slideY(
           begin: 0.2,
           duration: 600.ms,
           curve: Curves.easeInOutCubicEmphasized,
         );
   }
 
-  Widget _buildProgressIndicator(String label, double value, Color color, Duration delay) {
+  Widget _buildProgressIndicator(
+      String label, double value, Color color, Duration delay) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -455,9 +463,7 @@ class _FigmaHomeScreenState extends State<FigmaHomeScreen> with TickerProviderSt
                 color: color,
                 borderRadius: BorderRadius.circular(4),
               ),
-            )
-                .animate(delay: delay)
-                .scaleX(
+            ).animate(delay: delay).scaleX(
                   begin: 0,
                   duration: 800.ms,
                   curve: Curves.easeInOutCubicEmphasized,

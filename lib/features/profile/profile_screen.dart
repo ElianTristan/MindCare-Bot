@@ -420,7 +420,7 @@ class _SettingsTile extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
+            const Icon(
               Icons.chevron_right,
               size: 20,
               color: AppColors.textHint,

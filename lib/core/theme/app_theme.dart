@@ -41,11 +41,9 @@ class AppTheme {
       colorScheme: ColorScheme.light(
         primary: _lightColors['primary']!,
         secondary: _lightColors['secondary']!,
-        background: _lightColors['background']!,
         surface: _lightColors['surface']!,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
-        onBackground: _lightColors['textPrimary']!,
         onSurface: _lightColors['textPrimary']!,
         error: _lightColors['error']!,
         onError: Colors.white,
@@ -113,11 +111,9 @@ class AppTheme {
       colorScheme: ColorScheme.dark(
         primary: _darkColors['primary']!,
         secondary: _darkColors['secondary']!,
-        background: _darkColors['background']!,
         surface: _darkColors['surface']!,
         onPrimary: _darkColors['background']!,
         onSecondary: _darkColors['background']!,
-        onBackground: _darkColors['textPrimary']!,
         onSurface: _darkColors['textPrimary']!,
         error: _darkColors['error']!,
         onError: _darkColors['background']!,

@@ -82,7 +82,7 @@ class _Gad7ScreenState extends State<Gad7Screen> {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                Icon(Icons.assessment_outlined,
+                const Icon(Icons.assessment_outlined,
                     color: AppColors.textSecondary, size: 18),
                 const SizedBox(width: 8),
                 Expanded(

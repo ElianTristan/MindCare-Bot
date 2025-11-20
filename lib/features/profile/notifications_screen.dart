@@ -248,7 +248,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             const SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.alarm, size: 16, color: AppColors.textSecondary),
+                const Icon(Icons.alarm,
+                    size: 16, color: AppColors.textSecondary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Row(
@@ -287,7 +288,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.title, size: 16, color: AppColors.textSecondary),
+                const Icon(Icons.title,
+                    size: 16, color: AppColors.textSecondary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -301,7 +303,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.short_text,
+                const Icon(Icons.short_text,
                     size: 16, color: AppColors.textSecondary),
                 const SizedBox(width: 8),
                 Expanded(

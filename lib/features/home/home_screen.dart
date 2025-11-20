@@ -9,6 +9,12 @@ import '../../core/avatar/avatar_view.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/services/notification_service.dart';
 import '../mood/mood_model.dart';
+// Ejercicios (restaurar flujo con pantalla de beneficios + comenzar)
+import '../tools/exercises/exercise_intro_screen.dart';
+import '../tools/exercises/breathing_exercise_screen.dart';
+import '../tools/exercises/mindfulness_exercise_screen.dart';
+import '../tools/exercises/gratitude_journal_screen.dart';
+import '../tools/exercises/progressive_muscle_relaxation_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,7 +26,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _user = FirebaseAuth.instance.currentUser;
   final _fire = FirestoreService();
-  final _coach = const CoachService();
+  final CoachService _coach = const CoachService();
 
   String? _coachMessage;
   String? _suggestion;
@@ -197,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Icon(Icons.assistant,
+                                const Icon(Icons.assistant,
                                     size: 16, color: AppColors.secondary),
                                 const SizedBox(width: 8),
                                 Expanded(
@@ -235,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.alarm,
+                          const Icon(Icons.alarm,
                               size: 18, color: AppColors.textSecondary),
                           const SizedBox(width: 8),
                           Expanded(
@@ -320,7 +326,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(Icons.title,
+                            const Icon(Icons.title,
                                 size: 16, color: AppColors.textSecondary),
                             const SizedBox(width: 8),
                             Expanded(
@@ -383,7 +389,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.health_and_safety_outlined,
+                            const Icon(Icons.health_and_safety_outlined,
                                 size: 18, color: AppColors.textSecondary),
                             const SizedBox(width: 8),
                             Expanded(
@@ -423,7 +429,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.event_note,
+                              const Icon(Icons.event_note,
                                   size: 16, color: AppColors.textSecondary),
                               const SizedBox(width: 8),
                               Expanded(
@@ -532,7 +538,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     Text(
                                       '${_todayMood!.moodLevel}/10',
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         fontSize: 14,
                                         color: AppColors.textSecondary,
                                       ),
@@ -542,7 +548,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       const SizedBox(height: 4),
                                       Text(
                                         _todayMood!.notes!,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 12,
                                           color: AppColors.textSecondary,
                                         ),
@@ -610,7 +616,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                   ),
                                   const SizedBox(height: 4),
-                                  Text(
+                                  const Text(
                                     'Toca aquí para continuar',
                                     style: TextStyle(
                                       fontSize: 12,
@@ -664,22 +670,24 @@ class _HomeScreenState extends State<HomeScreen> {
                               color: Colors.blue.withOpacity(0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Text('💊', style: TextStyle(fontSize: 20)),
+                            child: const Text('💊',
+                                style: TextStyle(fontSize: 20)),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: Text('Pastillero Digital', style: AppTextStyles.title),
+                            child: Text('Pastillero Digital',
+                                style: AppTextStyles.title),
                           ),
                           TextButton(
                             onPressed: () {
-                              Navigator.of(context).pushNamed('/medication/stats');
+                              Navigator.of(context)
+                                  .pushNamed('/medication/stats');
                             },
                             child: const Text('Ver estadísticas'),
                           ),
                         ],
                       ),
                       const SizedBox(height: 16),
-                      
                       Row(
                         children: [
                           Expanded(
@@ -689,7 +697,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               subtitle: 'Registrar tomas',
                               icon: '📅',
                               color: Colors.blue,
-                              onTap: () => Navigator.of(context).pushNamed('/medication/daily'),
+                              onTap: () => Navigator.of(context)
+                                  .pushNamed('/medication/daily'),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -700,8 +709,84 @@ class _HomeScreenState extends State<HomeScreen> {
                               subtitle: 'Gestionar lista',
                               icon: '📋',
                               color: Colors.green,
-                              onTap: () => Navigator.of(context).pushNamed('/medication/list'),
+                              onTap: () => Navigator.of(context)
+                                  .pushNamed('/medication/list'),
                             ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // Ejercicios personalizados (restaurado)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.borderLight),
+                  ),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.secondary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Text('🧠',
+                                style: TextStyle(fontSize: 20)),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Ejercicios Personalizados',
+                              style: AppTextStyles.title,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      GridView.count(
+                        crossAxisCount: 2,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        childAspectRatio: 1.2,
+                        children: [
+                          _exerciseTile(
+                            emoji: '🫁',
+                            title: 'Respiración',
+                            color: Colors.blue,
+                            onTap: () => _openExercise('breathing'),
+                          ),
+                          _exerciseTile(
+                            emoji: '🧘‍♂️',
+                            title: 'Mindfulness',
+                            color: Colors.purple,
+                            onTap: () => _openExercise('mindfulness'),
+                          ),
+                          _exerciseTile(
+                            emoji: '🙏',
+                            title: 'Gratitud',
+                            color: Colors.orange,
+                            onTap: () => _openExercise('gratitude'),
+                          ),
+                          _exerciseTile(
+                            emoji: '💆',
+                            title: 'Relajación',
+                            color: Colors.green,
+                            onTap: () => _openExercise('relax'),
                           ),
                         ],
                       ),
@@ -723,7 +808,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     // Coach hint
                     Row(
                       children: [
-                        Icon(Icons.auto_awesome,
+                        const Icon(Icons.auto_awesome,
                             color: AppColors.secondary, size: 18),
                         const SizedBox(width: 8),
                         Text('Te acompaño con una idea rápida',
@@ -750,7 +835,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Row(
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.lightbulb_outline,
                                 size: 20,
                                 color: AppColors.secondary,
@@ -830,7 +915,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 Text(
                   subtitle,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 10,
                     color: AppColors.textSecondary,
                   ),
@@ -839,6 +924,149 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  // Tile para cada ejercicio
+  Widget _exerciseTile({
+    required String emoji,
+    required String title,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: color.withOpacity(0.25)),
+          ),
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(emoji, style: const TextStyle(fontSize: 34)),
+              const SizedBox(height: 8),
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Abre flujo con pantalla de beneficios primero
+  void _openExercise(String type) {
+    // Datos comunes
+    late String introTitle;
+    late String introDesc;
+    late List<String> benefits;
+    late String introEmoji;
+
+    switch (type) {
+      case 'breathing':
+        introTitle = 'Respiración Guiada 4-4-4';
+        introDesc =
+            'Un ejercicio de respiración para calmar tu sistema nervioso: inhala 4s, sostén 4s, exhala 4s.';
+        benefits = [
+          'Reduce activación fisiológica rápida',
+          'Mejora enfoque y claridad mental',
+          'Regula el ritmo cardíaco',
+          'Fácil de repetir en cualquier lugar',
+        ];
+        introEmoji = '🫁';
+        break;
+      case 'mindfulness':
+        introTitle = 'Mindfulness Guiado';
+        introDesc =
+            'Práctica breve de atención plena para reconectar con el presente y tu cuerpo.';
+        benefits = [
+          'Disminuye rumiación y ansiedad',
+          'Aumenta consciencia corporal',
+          'Mejora regulación emocional',
+          'Fortalece capacidad de enfoque',
+        ];
+        introEmoji = '🧘‍♂️';
+        break;
+      case 'gratitude':
+        introTitle = 'Diario de Gratitud';
+        introDesc =
+            'Reflexiona sobre aspectos positivos de tu día para reforzar bienestar y perspectiva.';
+        benefits = [
+          'Incrementa emociones positivas',
+          'Reduce sesgo negativo',
+          'Refuerza resiliencia emocional',
+          'Favorece hábitos de reflexión sana',
+        ];
+        introEmoji = '🙏';
+        break;
+      case 'relax':
+        introTitle = 'Relajación Muscular Progresiva';
+        introDesc =
+            'Alterna tensión y relajación en grupos musculares para soltar acumulación de estrés físico.';
+        benefits = [
+          'Disminuye tensión acumulada',
+          'Mejora calidad del sueño',
+          'Aumenta consciencia corporal',
+          'Ayuda a bajar activación general',
+        ];
+        introEmoji = '💆';
+        break;
+      default:
+        introTitle = 'Ejercicio';
+        introDesc = 'Ejercicio de bienestar.';
+        benefits = ['Mejora tu bienestar', 'Fomenta hábitos saludables'];
+        introEmoji = '✨';
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (introCtx) => ExerciseIntroScreen(
+          title: introTitle,
+          description: introDesc,
+          benefits: benefits,
+          emoji: introEmoji,
+          onStart: () {
+            // Navegar al ejercicio real reemplazando la intro
+            Widget target;
+            switch (type) {
+              case 'breathing':
+                target = BreathingExerciseScreen(
+                  title: 'Respiración Guiada',
+                  description:
+                      'Ciclos de respiración 4-4-4 para regular tu estado interno.',
+                );
+                break;
+              case 'mindfulness':
+                target = const MindfulnessExerciseScreen(title: 'Mindfulness');
+                break;
+              case 'gratitude':
+                target = const GratitudeJournalScreen(title: 'Gratitud');
+                break;
+              case 'relax':
+                target = const ProgressiveMuscleRelaxationScreen();
+                break;
+              default:
+                target = const MindfulnessExerciseScreen(title: 'Mindfulness');
+            }
+            Navigator.of(introCtx).pushReplacement(
+              MaterialPageRoute(builder: (_) => target),
+            );
+          },
         ),
       ),
     );

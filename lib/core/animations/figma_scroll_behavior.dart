@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 
 class FigmaScrollBehavior extends MaterialScrollBehavior {
   @override
@@ -17,7 +16,8 @@ class FigmaScrollBehavior extends MaterialScrollBehavior {
   }
 
   @override
-  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
+  Widget buildOverscrollIndicator(
+      BuildContext context, Widget child, ScrollableDetails details) {
     // Elimina los indicadores de overscroll para un look más limpio tipo Figma
     return child;
   }
